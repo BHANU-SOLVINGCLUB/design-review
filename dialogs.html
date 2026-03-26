@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobsNext — Dialogs & Sheets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="page-content">
+    <div class="page-header">
+      <h1>Dialogs & Sheets</h1>
+      <p class="page-subtitle">M3 dialog and bottom sheet configurations</p>
+    </div>
+
+    <!-- Dialog: Confirm Application -->
+    <div class="component-section">
+      <div class="component-label">Dialog — Confirm Application</div>
+      <div class="component-row" style="flex-direction:column;align-items:stretch;">
+        <div class="dialog-preview">
+          <div class="dialog-title">Confirm Application</div>
+          <div class="dialog-body">Are you sure you want to apply for this position? Your profile and resume will be shared with the employer.</div>
+          <div class="dialog-actions">
+            <button class="btn btn-text">Cancel</button>
+            <button class="btn btn-filled">Confirm</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dialog: Delete Job Posting -->
+    <div class="component-section">
+      <div class="component-label">Dialog — Delete Job Posting</div>
+      <div class="component-row" style="flex-direction:column;align-items:stretch;">
+        <div class="dialog-preview">
+          <div class="dialog-title">Delete Job Posting</div>
+          <div class="dialog-body" style="color:var(--error);">
+            <span class="material-symbols-rounded" style="font-size:20px;vertical-align:middle;margin-right:4px;">warning</span>
+            This action cannot be undone. All applicant data associated with this job posting will be permanently removed.
+          </div>
+          <div class="dialog-actions">
+            <button class="btn btn-text">Cancel</button>
+            <button class="btn btn-filled" style="background:var(--error);color:var(--on-error);">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Sheet -->
+    <div class="component-section">
+      <div class="component-label">Bottom Sheet — Filters</div>
+      <div class="component-row" style="flex-direction:column;align-items:stretch;">
+        <div class="sheet-preview">
+          <div class="sheet-inner">
+            <div class="sheet-handle"></div>
+            <h3 style="margin:12px 0 16px 0;font-size:18px;font-weight:600;font-family:'Poppins',sans-serif;">Filter Jobs</h3>
+
+            <div style="margin-bottom:16px;">
+              <div class="component-label" style="margin-bottom:8px;">Employment Type</div>
+              <div class="component-row" style="margin-bottom:0;">
+                <span class="chip chip-interactive selected">Full-time</span>
+                <span class="chip chip-interactive">Part-time</span>
+                <span class="chip chip-interactive">Contract</span>
+                <span class="chip chip-interactive">Casual</span>
+              </div>
+            </div>
+
+            <div style="margin-bottom:16px;">
+              <div class="component-label" style="margin-bottom:8px;">Salary Range</div>
+              <div style="display:flex;gap:12px;align-items:center;">
+                <input type="text" class="input-field" placeholder="Min" style="flex:1;">
+                <span style="color:var(--on-surface-variant);font-family:'Poppins',sans-serif;">—</span>
+                <input type="text" class="input-field" placeholder="Max" style="flex:1;">
+              </div>
+            </div>
+
+            <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:20px;">
+              <button class="btn btn-text">Reset</button>
+              <button class="btn btn-filled">Apply Filters</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Comment Modal -->
+  <div class="modal-overlay" id="commentModal">
+    <div class="modal">
+      <div class="modal-header"><h3>Add Comment</h3><button class="modal-close" onclick="closeCommentModal()">&times;</button></div>
+      <div class="modal-body">
+        <input type="text" id="commentAuthor" placeholder="Your name" class="input-field">
+        <textarea id="commentText" placeholder="Write your comment..." class="input-field textarea" rows="4"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-text" onclick="closeCommentModal()">Cancel</button>
+        <button class="btn btn-filled" onclick="submitComment()">Post Comment</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/comments.js"></script>
+  <script src="js/approvals.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    document.querySelectorAll('.chip-interactive').forEach(c => c.addEventListener('click', () => c.classList.toggle('selected')));
+  </script>
+</body>
+</html>

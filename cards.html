@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobsNext — Cards & Job Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="page-content">
+    <div class="page-header">
+      <h1>Cards & Job Card</h1>
+      <p class="page-subtitle">M3 flat cards and the custom JnJobCard component</p>
+    </div>
+
+    <!-- Basic Card -->
+    <div class="component-section">
+      <div class="component-label">Basic Card</div>
+      <div class="component-row" style="flex-direction:column;align-items:stretch;">
+        <div class="card">
+          <h3 style="margin:0 0 8px 0;font-size:16px;font-weight:600;">Card Title</h3>
+          <p style="margin:0;font-size:14px;color:var(--on-surface-variant);">This is a basic M3 flat card with no elevation. It uses surface-container-lowest background with a subtle outline border.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Job Card - Unsaved -->
+    <div class="component-section">
+      <div class="component-label">Job Card — Unsaved</div>
+      <div class="component-row" style="flex-direction:column;align-items:stretch;">
+        <div class="job-card">
+          <div class="job-card-header">
+            <div>
+              <div class="job-card-title">Senior Flutter Developer</div>
+              <div class="job-card-company">TechCorp Australia</div>
+            </div>
+            <button class="bookmark-btn">
+              <span class="material-symbols-rounded">bookmark_border</span>
+            </button>
+          </div>
+          <div class="job-card-meta">
+            <span class="job-card-chip">Full-time</span>
+            <span class="job-card-chip">Sydney, NSW</span>
+            <span class="job-card-chip">Remote OK</span>
+          </div>
+          <div class="job-card-salary">$120K — $150K / year</div>
+          <div class="job-card-footer">
+            <div class="job-card-deadline">
+              <span class="material-symbols-rounded" style="font-size:16px;">schedule</span>
+              Apply by 15 Apr 2026
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Job Card - Saved -->
+    <div class="component-section">
+      <div class="component-label">Job Card — Saved</div>
+      <div class="component-row" style="flex-direction:column;align-items:stretch;">
+        <div class="job-card">
+          <div class="job-card-header">
+            <div>
+              <div class="job-card-title">Senior Flutter Developer</div>
+              <div class="job-card-company">TechCorp Australia</div>
+            </div>
+            <button class="bookmark-btn saved">
+              <span class="material-symbols-rounded">bookmark</span>
+            </button>
+          </div>
+          <div class="job-card-meta">
+            <span class="job-card-chip">Full-time</span>
+            <span class="job-card-chip">Sydney, NSW</span>
+            <span class="job-card-chip">Remote OK</span>
+          </div>
+          <div class="job-card-salary">$120K — $150K / year</div>
+          <div class="job-card-footer">
+            <div class="job-card-deadline">
+              <span class="material-symbols-rounded" style="font-size:16px;">schedule</span>
+              Apply by 15 Apr 2026
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Job Card - Applied -->
+    <div class="component-section">
+      <div class="component-label">Job Card — Applied</div>
+      <div class="component-row" style="flex-direction:column;align-items:stretch;">
+        <div class="job-card">
+          <div class="job-card-header">
+            <div>
+              <div class="job-card-title">Senior Flutter Developer</div>
+              <div class="job-card-company">TechCorp Australia</div>
+            </div>
+            <span class="badge badge-success">Applied</span>
+          </div>
+          <div class="job-card-meta">
+            <span class="job-card-chip">Full-time</span>
+            <span class="job-card-chip">Sydney, NSW</span>
+            <span class="job-card-chip">Remote OK</span>
+          </div>
+          <div class="job-card-salary">$120K — $150K / year</div>
+          <div class="job-card-footer">
+            <div class="job-card-deadline">
+              <span class="material-symbols-rounded" style="font-size:16px;">schedule</span>
+              Apply by 15 Apr 2026
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Comment Modal -->
+  <div class="modal-overlay" id="commentModal">
+    <div class="modal">
+      <div class="modal-header"><h3>Add Comment</h3><button class="modal-close" onclick="closeCommentModal()">&times;</button></div>
+      <div class="modal-body">
+        <input type="text" id="commentAuthor" placeholder="Your name" class="input-field">
+        <textarea id="commentText" placeholder="Write your comment..." class="input-field textarea" rows="4"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-text" onclick="closeCommentModal()">Cancel</button>
+        <button class="btn btn-filled" onclick="submitComment()">Post Comment</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/comments.js"></script>
+  <script src="js/approvals.js"></script>
+  <script src="js/layout.js"></script>
+</body>
+</html>

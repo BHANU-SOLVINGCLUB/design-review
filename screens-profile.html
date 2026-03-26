@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobsNext — Profile Screens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="page-content">
+    <div class="page-header">
+      <h2>Profile Screens</h2>
+      <p>Profile completion and management</p>
+    </div>
+
+    <div class="grid grid-2">
+
+      <!-- a) Complete Profile -->
+      <div class="screen-card" id="complete-profile">
+        <div class="screen-mockup">
+          <div class="phone-frame">
+            <div class="pf-status">9:41</div>
+            <div class="pf-appbar">
+              <span class="material-symbols-rounded" style="font-size:14px;">arrow_back</span>
+              Complete Profile
+            </div>
+            <div class="pf-body" style="padding:10px;">
+              <!-- Step indicator -->
+              <div class="pf-flex" style="justify-content:center;gap:6px;margin-bottom:10px;">
+                <div style="width:40px;height:4px;border-radius:2px;background:var(--primary);"></div>
+                <div style="width:40px;height:4px;border-radius:2px;background:var(--outline-variant);"></div>
+                <div style="width:40px;height:4px;border-radius:2px;background:var(--outline-variant);"></div>
+              </div>
+              <div class="pf-text-sm pf-text-muted" style="text-align:center;margin-bottom:10px;">Step 1 of 3</div>
+
+              <!-- Form fields -->
+              <div class="pf-flex-col" style="gap:8px;">
+                <div>
+                  <div class="pf-text-sm pf-text-bold" style="margin-bottom:2px;">Full Name</div>
+                  <div class="pf-input">John Doe</div>
+                </div>
+                <div>
+                  <div class="pf-text-sm pf-text-bold" style="margin-bottom:2px;">Phone Number</div>
+                  <div class="pf-input">+61 400 000 000</div>
+                </div>
+                <div>
+                  <div class="pf-text-sm pf-text-bold" style="margin-bottom:2px;">Location</div>
+                  <div class="pf-input">Melbourne, VIC</div>
+                </div>
+              </div>
+
+              <!-- Next button -->
+              <div style="margin-top:12px;">
+                <div class="pf-btn" style="text-align:center;">Next</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">Complete Profile</div>
+          <div class="screen-route">/auth/jobseeker/complete-profile?step=1</div>
+          <div class="screen-desc">Multi-step profile completion flow with personal info, experience, and skills steps.</div>
+          <div class="screen-flows">
+            <span class="flow-tag from">from: Auth</span>
+            <span class="flow-tag from">from: Profile Tab</span>
+            <span class="flow-tag to">to: Jobs Home</span>
+          </div>
+          <div class="screen-actions">
+            <span data-approval="complete-profile"></span>
+            <button class="btn btn-text" onclick="openCommentModal('complete-profile')">
+              <span class="material-symbols-rounded" style="font-size:16px;">comment</span>
+              Comment <span data-comment-count="complete-profile" class="comment-count" style="display:none;"></span>
+            </button>
+          </div>
+        </div>
+        <div data-comment-thread="complete-profile" style="padding:0 16px 16px;"></div>
+      </div>
+
+      <!-- b) Profile Steps -->
+      <div class="screen-card" id="complete-profile-steps">
+        <div class="screen-mockup">
+          <div class="phone-frame">
+            <div class="pf-status">9:41</div>
+            <div class="pf-appbar">
+              <span class="material-symbols-rounded" style="font-size:14px;">arrow_back</span>
+              Complete Profile
+            </div>
+            <div class="pf-body" style="padding:10px;">
+              <!-- Step indicator -->
+              <div class="pf-flex" style="justify-content:center;gap:6px;margin-bottom:10px;">
+                <div style="width:40px;height:4px;border-radius:2px;background:var(--primary);"></div>
+                <div style="width:40px;height:4px;border-radius:2px;background:var(--primary);"></div>
+                <div style="width:40px;height:4px;border-radius:2px;background:var(--outline-variant);"></div>
+              </div>
+              <div class="pf-text-sm pf-text-muted" style="text-align:center;margin-bottom:10px;">Step 2 of 3</div>
+
+              <!-- Experience section -->
+              <div class="pf-flex-between" style="margin-bottom:6px;">
+                <div class="pf-text-sm pf-text-bold">Work Experience</div>
+                <span class="material-symbols-rounded pf-text-primary" style="font-size:14px;">add_circle</span>
+              </div>
+              <div class="pf-card" style="margin-bottom:10px;">
+                <div class="pf-text-sm pf-text-bold">Software Developer</div>
+                <div class="pf-text-sm pf-text-muted">Acme Corp &middot; 2 yrs</div>
+              </div>
+
+              <!-- Skills section -->
+              <div class="pf-text-sm pf-text-bold" style="margin-bottom:6px;">Skills</div>
+              <div class="pf-flex-wrap" style="margin-bottom:12px;">
+                <div class="pf-chip">Flutter</div>
+                <div class="pf-chip">Dart</div>
+                <div class="pf-chip">React</div>
+                <div class="pf-chip">Node.js</div>
+                <div class="pf-chip">SQL</div>
+              </div>
+
+              <!-- Complete button -->
+              <div class="pf-btn" style="text-align:center;">Complete</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">Profile Steps</div>
+          <div class="screen-route">/auth/jobseeker/complete-profile?step=2,3</div>
+          <div class="screen-desc">Additional profile steps for work experience and skills entry.</div>
+          <div class="screen-flows">
+            <span class="flow-tag from">from: Step 1</span>
+            <span class="flow-tag to">to: Jobs Home</span>
+          </div>
+          <div class="screen-actions">
+            <span data-approval="complete-profile-steps"></span>
+            <button class="btn btn-text" onclick="openCommentModal('complete-profile-steps')">
+              <span class="material-symbols-rounded" style="font-size:16px;">comment</span>
+              Comment <span data-comment-count="complete-profile-steps" class="comment-count" style="display:none;"></span>
+            </button>
+          </div>
+        </div>
+        <div data-comment-thread="complete-profile-steps" style="padding:0 16px 16px;"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="commentModal">
+    <div class="modal">
+      <div class="modal-header"><h3>Add Comment</h3><button class="modal-close" onclick="closeCommentModal()">&times;</button></div>
+      <div class="modal-body">
+        <input type="text" id="commentAuthor" placeholder="Your name" class="input-field">
+        <textarea id="commentText" placeholder="Write your comment..." class="input-field textarea" rows="4"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-text" onclick="closeCommentModal()">Cancel</button>
+        <button class="btn btn-filled" onclick="submitComment()">Post Comment</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/comments.js"></script>
+  <script src="js/approvals.js"></script>
+  <script src="js/layout.js"></script>
+</body>
+</html>

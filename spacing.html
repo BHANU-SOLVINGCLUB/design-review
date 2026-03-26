@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobsNext — Spacing & Border Radius</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="page-content">
+    <div class="page-header">
+      <h2>Spacing & Border Radius</h2>
+      <p>Consistent spacing scale and border radius tokens used throughout the app</p>
+    </div>
+
+    <div class="section">
+      <h4 class="section-title"><span class="material-symbols-rounded">space_bar</span> Spacing Scale</h4>
+      <div id="spacing-scale"></div>
+    </div>
+
+    <div class="section">
+      <h4 class="section-title"><span class="material-symbols-rounded">rounded_corner</span> Border Radius</h4>
+      <div class="radius-grid" id="radius-grid"></div>
+    </div>
+  </div>
+
+  <!-- Comment Modal -->
+  <div class="modal-overlay" id="commentModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add Comment</h3>
+        <button class="modal-close" onclick="closeCommentModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="commentAuthor" placeholder="Your name" class="input-field">
+        <textarea id="commentText" placeholder="Write your comment..." class="input-field textarea" rows="4"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-text" onclick="closeCommentModal()">Cancel</button>
+        <button class="btn btn-filled" onclick="submitComment()">Post Comment</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/comments.js"></script>
+  <script src="js/approvals.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    const spacingValues = [4, 8, 12, 16, 20, 24, 32, 40, 48];
+
+    const radiusValues = [
+      { value: 8, usage: 'Chips / Small Buttons' },
+      { value: 12, usage: 'Inputs / Buttons' },
+      { value: 16, usage: 'Cards' },
+      { value: 28, usage: 'Sheets / Dialogs' },
+    ];
+
+    function renderSpacing() {
+      let html = '';
+      for (const px of spacingValues) {
+        html += `
+          <div class="spacing-row">
+            <div class="spacing-block" style="width:${px}px;"></div>
+            <span class="spacing-label">${px}px</span>
+          </div>
+        `;
+      }
+      document.getElementById('spacing-scale').innerHTML = html;
+    }
+
+    function renderRadius() {
+      let html = '';
+      for (const r of radiusValues) {
+        html += `
+          <div class="radius-item">
+            <div class="radius-box" style="border-radius:${r.value}px;"></div>
+            <span class="radius-label">${r.value}px — ${r.usage}</span>
+          </div>
+        `;
+      }
+      document.getElementById('radius-grid').innerHTML = html;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderSpacing();
+      renderRadius();
+    });
+  </script>
+</body>
+</html>

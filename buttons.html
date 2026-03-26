@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobsNext — Buttons</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="page-content">
+    <div class="page-header">
+      <h1>Buttons</h1>
+      <p class="page-subtitle">M3 button variants as configured in theme.dart</p>
+    </div>
+
+    <!-- Filled Buttons -->
+    <div class="component-section">
+      <div class="component-label">Filled Buttons</div>
+      <div class="component-row">
+        <button class="btn btn-filled">Apply Now</button>
+        <button class="btn btn-filled"><span class="material-symbols-rounded">send</span>Submit</button>
+        <button class="btn btn-filled" style="opacity:0.5;pointer-events:none">Disabled</button>
+      </div>
+      <pre class="specs-block"><code>Height: 48px
+Padding: 24px horizontal, 0 vertical
+Radius: 12px
+Font: Poppins 600, 14px
+Background: var(--primary)
+Color: var(--on-primary)</code></pre>
+    </div>
+
+    <!-- Outlined Buttons -->
+    <div class="component-section">
+      <div class="component-label">Outlined Buttons</div>
+      <div class="component-row">
+        <button class="btn btn-outlined">Save Job</button>
+        <button class="btn btn-outlined"><span class="material-symbols-rounded">bookmark_border</span>Bookmark</button>
+      </div>
+      <pre class="specs-block"><code>Height: 48px
+Padding: 24px horizontal
+Radius: 12px
+Font: Poppins 600, 14px
+Border: 1px solid var(--outline)
+Color: var(--primary)</code></pre>
+    </div>
+
+    <!-- Text Buttons -->
+    <div class="component-section">
+      <div class="component-label">Text Buttons</div>
+      <div class="component-row">
+        <button class="btn btn-text">Cancel</button>
+        <button class="btn btn-text">Learn More</button>
+      </div>
+      <pre class="specs-block"><code>Height: 48px
+Padding: 12px horizontal
+Radius: 12px
+Font: Poppins 600, 14px
+Color: var(--primary)</code></pre>
+    </div>
+
+    <!-- Elevated Buttons -->
+    <div class="component-section">
+      <div class="component-label">Elevated Buttons</div>
+      <div class="component-row">
+        <button class="btn btn-elevated">View Details</button>
+      </div>
+      <pre class="specs-block"><code>Height: 48px
+Padding: 24px horizontal
+Radius: 12px
+Font: Poppins 600, 14px
+Background: var(--surface-container-low)
+Shadow: 0 1px 3px rgba(0,0,0,0.12)
+Color: var(--primary)</code></pre>
+    </div>
+
+    <!-- Icon Buttons -->
+    <div class="component-section">
+      <div class="component-label">Icon Buttons</div>
+      <div class="component-row">
+        <button class="btn btn-icon"><span class="material-symbols-rounded">share</span></button>
+        <button class="btn btn-icon"><span class="material-symbols-rounded">bookmark_border</span></button>
+        <button class="btn btn-icon"><span class="material-symbols-rounded">more_vert</span></button>
+      </div>
+      <pre class="specs-block"><code>Size: 48px x 48px
+Radius: 12px
+Icon size: 24px
+Color: var(--on-surface-variant)</code></pre>
+    </div>
+  </div>
+
+  <!-- Comment Modal -->
+  <div class="modal-overlay" id="commentModal">
+    <div class="modal">
+      <div class="modal-header"><h3>Add Comment</h3><button class="modal-close" onclick="closeCommentModal()">&times;</button></div>
+      <div class="modal-body">
+        <input type="text" id="commentAuthor" placeholder="Your name" class="input-field">
+        <textarea id="commentText" placeholder="Write your comment..." class="input-field textarea" rows="4"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-text" onclick="closeCommentModal()">Cancel</button>
+        <button class="btn btn-filled" onclick="submitComment()">Post Comment</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/comments.js"></script>
+  <script src="js/approvals.js"></script>
+  <script src="js/layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobsNext — Navigation Flows</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="page-content">
+    <div class="page-header">
+      <h2>Navigation Flows</h2>
+      <p>Screen-to-screen navigation paths and deep link entry points</p>
+    </div>
+
+    <!-- Jobseeker Flow -->
+    <div class="section">
+      <h4 class="section-title"><span class="material-symbols-rounded">person_search</span> Jobseeker Flow</h4>
+      <div class="flow-container">
+        <div class="flow-group-title"><span class="material-symbols-rounded">login</span> Authentication &amp; Entry</div>
+        <div class="flow-row">
+          <span class="flow-node start">Splash</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-node">Jobseeker Auth</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-node">Jobs Home</span>
+        </div>
+
+        <div class="flow-group-title"><span class="material-symbols-rounded">work</span> Job Discovery &amp; Application</div>
+        <div class="flow-row">
+          <span class="flow-node">Jobs Home</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-node">Browse Jobs</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-node">Job Detail</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-node">Apply Job</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-node">Applied Jobs</span>
+        </div>
+
+        <div class="flow-group-title"><span class="material-symbols-rounded">bookmark</span> Saved Jobs</div>
+        <div class="flow-row">
+          <span class="flow-node">Jobs Home</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-node">Saved Jobs</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-node">Job Detail</span>
+        </div>
+
+        <div class="flow-group-title"><span class="material-symbols-rounded">fact_check</span> Application Tracking</div>
+        <div class="flow-row">
+          <span class="flow-node">Applied Jobs</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-node">Application Status</span>
+        </div>
+
+        <div class="flow-group-title"><span class="material-symbols-rounded">quiz</span> Assessments</div>
+        <div class="flow-row">
+          <span class="flow-node">Apply Job</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-node">Write Assessment</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-node">Applied Jobs</span>
+        </div>
+
+        <div class="flow-group-title"><span class="material-symbols-rounded">person</span> Profile &amp; Settings</div>
+        <div class="flow-row">
+          <span class="flow-node">Jobs Home</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-node">Profile Tab</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-node">Complete Profile</span>
+        </div>
+        <div class="flow-row">
+          <span class="flow-node">Profile Tab</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-node">Privacy Policy</span>
+        </div>
+        <div class="flow-row">
+          <span class="flow-node">Profile Tab</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-node">Terms &amp; Conditions</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Employer Flow -->
+    <div class="section">
+      <h4 class="section-title"><span class="material-symbols-rounded">business</span> Employer Flow</h4>
+      <div class="flow-container">
+        <div class="flow-group-title"><span class="material-symbols-rounded">login</span> Authentication &amp; Entry</div>
+        <div class="flow-row">
+          <span class="flow-node start">Splash</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-node">Employer Auth</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-node">Employer Dashboard</span>
+        </div>
+
+        <div class="flow-group-title"><span class="material-symbols-rounded">post_add</span> Job Management</div>
+        <div class="flow-row">
+          <span class="flow-node">Dashboard</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-node">Post Job</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-node">Job Postings</span>
+        </div>
+
+        <div class="flow-group-title"><span class="material-symbols-rounded">group</span> Candidate Review</div>
+        <div class="flow-row">
+          <span class="flow-node">Job Postings</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-node">View Candidates</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-node">Candidate Detail</span>
+        </div>
+
+        <div class="flow-group-title"><span class="material-symbols-rounded">assignment</span> Assessments</div>
+        <div class="flow-row">
+          <span class="flow-node">Dashboard</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-node">Assessments</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-node">Create Assessment</span>
+        </div>
+        <div class="flow-row">
+          <span class="flow-node">Assessments</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-node">Assessment Candidates</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-node">Assessment Review</span>
+        </div>
+
+        <div class="flow-group-title"><span class="material-symbols-rounded">settings</span> Profile &amp; Support</div>
+        <div class="flow-row">
+          <span class="flow-node">Dashboard</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-node">Employer Profile</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-node">Contact Support</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deep Link Entry Points -->
+    <div class="section">
+      <h4 class="section-title"><span class="material-symbols-rounded">link</span> Deep Link Entry Points</h4>
+      <div class="flow-container">
+        <div class="flow-group-title"><span class="material-symbols-rounded">open_in_new</span> Custom Scheme</div>
+        <div class="flow-row">
+          <span class="flow-node deep-link">jobsnext://jobs/{uuid}</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-node">Job Detail</span>
+        </div>
+
+        <div class="flow-group-title"><span class="material-symbols-rounded">language</span> Universal Link</div>
+        <div class="flow-row">
+          <span class="flow-node deep-link">https://jobsnext.com.au/jobs/{uuid}/</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-node">Job Detail</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="commentModal">
+    <div class="modal">
+      <div class="modal-header"><h3>Add Comment</h3><button class="modal-close" onclick="closeCommentModal()">&times;</button></div>
+      <div class="modal-body">
+        <input type="text" id="commentAuthor" placeholder="Your name" class="input-field">
+        <textarea id="commentText" placeholder="Write your comment..." class="input-field textarea" rows="4"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-text" onclick="closeCommentModal()">Cancel</button>
+        <button class="btn btn-filled" onclick="submitComment()">Post Comment</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/comments.js"></script>
+  <script src="js/approvals.js"></script>
+  <script src="js/layout.js"></script>
+</body>
+</html>

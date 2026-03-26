@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobsNext — Elevation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="page-content">
+    <div class="page-header">
+      <h2>Elevation</h2>
+      <p>Material 3 elevation levels used across components</p>
+    </div>
+
+    <div class="section">
+      <h4 class="section-title"><span class="material-symbols-rounded">layers</span> Elevation Levels</h4>
+      <div class="elevation-grid" id="elevation-grid"></div>
+    </div>
+  </div>
+
+  <!-- Comment Modal -->
+  <div class="modal-overlay" id="commentModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add Comment</h3>
+        <button class="modal-close" onclick="closeCommentModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="commentAuthor" placeholder="Your name" class="input-field">
+        <textarea id="commentText" placeholder="Write your comment..." class="input-field textarea" rows="4"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-text" onclick="closeCommentModal()">Cancel</button>
+        <button class="btn btn-filled" onclick="submitComment()">Post Comment</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/comments.js"></script>
+  <script src="js/approvals.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    const levels = [
+      { level: 0, label: 'Level 0 — None', usage: 'Cards' },
+      { level: 1, label: 'Level 1 — Subtle', usage: 'AppBar scrolled, SnackBar' },
+      { level: 2, label: 'Level 2 — Low', usage: 'FAB' },
+      { level: 3, label: 'Level 3 — Medium', usage: '' },
+      { level: 4, label: 'Level 4 — High', usage: '' },
+      { level: 5, label: 'Level 5 — Highest', usage: 'Modals' },
+    ];
+
+    function renderElevation() {
+      let html = '';
+      for (const e of levels) {
+        const usageText = e.usage ? `<br><span style="font-size:11px;color:var(--on-surface-variant);">${e.usage}</span>` : '';
+        html += `
+          <div class="elevation-item">
+            <div class="elevation-box elev-${e.level}" style="width:100px;height:100px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600;color:var(--on-surface);">
+              ${e.level}
+            </div>
+            <span class="elevation-label">${e.label}${usageText}</span>
+          </div>
+        `;
+      }
+      document.getElementById('elevation-grid').innerHTML = html;
+    }
+
+    document.addEventListener('DOMContentLoaded', renderElevation);
+  </script>
+</body>
+</html>

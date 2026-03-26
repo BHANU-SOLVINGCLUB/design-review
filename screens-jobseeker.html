@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobsNext — Jobseeker Screens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="page-content">
+    <div class="page-header">
+      <h2>Jobseeker Screens</h2>
+      <p>Job browsing, applications, and profile management</p>
+    </div>
+
+    <div class="grid grid-2">
+
+      <!-- ─── Jobs Home ─── -->
+      <div class="screen-card">
+        <div class="screen-mockup">
+          <div class="phone-frame">
+            <div class="pf-status">9:41</div>
+            <div class="pf-appbar">JobsNext</div>
+            <div class="pf-body">
+              <div class="pf-text-bold">Hello, John!</div>
+              <div class="pf-text-sm pf-text-muted">Find your dream job</div>
+              <div class="pf-input" style="display:flex;align-items:center;gap:4px;"><span class="material-symbols-rounded" style="font-size:10px;">search</span> Search jobs...</div>
+              <div class="pf-text-bold pf-mt-4" style="font-size:9px;">Featured Jobs</div>
+              <div class="pf-card">
+                <div class="pf-text-bold" style="font-size:8px;">Flutter Developer</div>
+                <div class="pf-text-sm pf-text-muted">TechCorp</div>
+                <div class="pf-flex" style="margin-top:2px;"><span class="pf-chip">Full-time</span><span class="pf-chip">Remote</span></div>
+              </div>
+              <div class="pf-card">
+                <div class="pf-text-bold" style="font-size:8px;">UI/UX Designer</div>
+                <div class="pf-text-sm pf-text-muted">DesignLab</div>
+                <div class="pf-flex" style="margin-top:2px;"><span class="pf-chip">Part-time</span></div>
+              </div>
+            </div>
+            <div class="pf-navbar">
+              <div class="pf-navbar-item active"><span class="material-symbols-rounded">home</span>Home</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">work</span>Browse</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">description</span>Applied</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">bookmark</span>Saved</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">person</span>Profile</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">Jobs Home</div>
+          <div class="screen-route">/jobs/home</div>
+          <div class="screen-desc">Main landing screen for jobseekers. Shows greeting, search bar, and featured job listings.</div>
+          <div class="screen-flows">
+            <span class="flow-tag from">from: Auth</span>
+            <span class="flow-tag to">to: Browse Jobs</span>
+            <span class="flow-tag to">to: Job Detail</span>
+            <span class="flow-tag to">to: Saved Jobs</span>
+          </div>
+          <div class="screen-actions">
+            <span data-approval="jobs-home"></span>
+            <button class="comment-btn" onclick="openCommentModal('jobs-home')"><span class="material-symbols-rounded">comment</span>Comment <span class="comment-count" data-comment-count="jobs-home"></span></button>
+          </div>
+          <div data-comment-thread="jobs-home"></div>
+        </div>
+      </div>
+
+      <!-- ─── Browse Jobs ─── -->
+      <div class="screen-card">
+        <div class="screen-mockup">
+          <div class="phone-frame">
+            <div class="pf-status">9:41</div>
+            <div class="pf-appbar">Browse Jobs</div>
+            <div class="pf-body">
+              <div class="pf-input" style="display:flex;align-items:center;gap:4px;"><span class="material-symbols-rounded" style="font-size:10px;">search</span> Search...</div>
+              <div class="pf-flex-wrap">
+                <span class="pf-chip" style="background:var(--primary-container);color:var(--on-primary-container);">Full-time</span>
+                <span class="pf-chip">Part-time</span>
+                <span class="pf-chip">Remote</span>
+              </div>
+              <div class="pf-text-sm pf-text-muted">24 jobs found</div>
+              <div class="pf-card">
+                <div class="pf-text-bold" style="font-size:8px;">Senior Flutter Dev</div>
+                <div class="pf-text-sm pf-text-muted">TechCorp</div>
+                <div class="pf-flex-between" style="margin-top:2px;"><span class="pf-chip">Full-time</span><span class="pf-text-sm pf-text-bold">$120K</span></div>
+              </div>
+              <div class="pf-card">
+                <div class="pf-text-bold" style="font-size:8px;">React Native Dev</div>
+                <div class="pf-text-sm pf-text-muted">StartupXYZ</div>
+                <div class="pf-flex-between" style="margin-top:2px;"><span class="pf-chip">Remote</span><span class="pf-text-sm pf-text-bold">$100K</span></div>
+              </div>
+            </div>
+            <div class="pf-navbar">
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">home</span>Home</div>
+              <div class="pf-navbar-item active"><span class="material-symbols-rounded">work</span>Browse</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">description</span>Applied</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">bookmark</span>Saved</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">person</span>Profile</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">Browse Jobs</div>
+          <div class="screen-route">/jobs/browse</div>
+          <div class="screen-desc">Full job listing with search, filter chips, and results count. Cards show key job details.</div>
+          <div class="screen-flows">
+            <span class="flow-tag from">from: Home</span>
+            <span class="flow-tag to">to: Job Detail</span>
+            <span class="flow-tag to">to: Filter Sheet</span>
+          </div>
+          <div class="screen-actions">
+            <span data-approval="browse-jobs"></span>
+            <button class="comment-btn" onclick="openCommentModal('browse-jobs')"><span class="material-symbols-rounded">comment</span>Comment <span class="comment-count" data-comment-count="browse-jobs"></span></button>
+          </div>
+          <div data-comment-thread="browse-jobs"></div>
+        </div>
+      </div>
+
+      <!-- ─── Job Detail ─── -->
+      <div class="screen-card">
+        <div class="screen-mockup">
+          <div class="phone-frame">
+            <div class="pf-status">9:41</div>
+            <div class="pf-appbar"><span class="material-symbols-rounded" style="font-size:14px;">arrow_back</span> Job Detail</div>
+            <div class="pf-body">
+              <div class="pf-text-bold pf-text-lg">Senior Flutter Dev</div>
+              <div class="pf-text-sm pf-text-muted">TechCorp</div>
+              <div class="pf-flex" style="margin-top:2px;">
+                <span class="pf-chip"><span class="material-symbols-rounded" style="font-size:7px;">location_on</span> San Francisco</span>
+              </div>
+              <div class="pf-text-bold" style="font-size:10px;color:var(--primary);margin-top:2px;">$120K - $150K</div>
+              <div class="pf-divider"></div>
+              <div class="pf-text-bold" style="font-size:9px;">Role Summary</div>
+              <div class="pf-text-sm pf-text-muted" style="line-height:1.4;">We are looking for a senior Flutter developer to join our mobile team and build cross-platform apps...</div>
+              <div style="flex:1;"></div>
+              <div class="pf-btn" style="margin-top:auto;">Apply Now</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">Job Detail</div>
+          <div class="screen-route">/jobs/:id</div>
+          <div class="screen-desc">Full job description with company info, location, salary, role summary, and a sticky apply button.</div>
+          <div class="screen-flows">
+            <span class="flow-tag from">from: Browse</span>
+            <span class="flow-tag from">from: Home</span>
+            <span class="flow-tag from">from: Deep Link</span>
+            <span class="flow-tag to">to: Apply Job</span>
+          </div>
+          <div class="screen-actions">
+            <span data-approval="job-detail"></span>
+            <button class="comment-btn" onclick="openCommentModal('job-detail')"><span class="material-symbols-rounded">comment</span>Comment <span class="comment-count" data-comment-count="job-detail"></span></button>
+          </div>
+          <div data-comment-thread="job-detail"></div>
+        </div>
+      </div>
+
+      <!-- ─── Apply Job ─── -->
+      <div class="screen-card">
+        <div class="screen-mockup">
+          <div class="phone-frame">
+            <div class="pf-status">9:41</div>
+            <div class="pf-appbar"><span class="material-symbols-rounded" style="font-size:14px;">arrow_back</span> Apply</div>
+            <div class="pf-body">
+              <div class="pf-text-bold" style="font-size:9px;">Cover Letter</div>
+              <div class="pf-input" style="height:60px;">Write your cover letter...</div>
+              <div class="pf-text-bold" style="font-size:9px;">LinkedIn URL</div>
+              <div class="pf-input">https://linkedin.com/in/...</div>
+              <div class="pf-text-bold" style="font-size:9px;">GitHub URL</div>
+              <div class="pf-input">https://github.com/...</div>
+              <div style="flex:1;"></div>
+              <div class="pf-btn">Submit Application</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">Apply Job</div>
+          <div class="screen-route">/jobs/:id/apply</div>
+          <div class="screen-desc">Application form with cover letter, LinkedIn, and GitHub fields. Submits the application.</div>
+          <div class="screen-flows">
+            <span class="flow-tag from">from: Job Detail</span>
+            <span class="flow-tag to">to: Applied Jobs</span>
+          </div>
+          <div class="screen-actions">
+            <span data-approval="apply-job"></span>
+            <button class="comment-btn" onclick="openCommentModal('apply-job')"><span class="material-symbols-rounded">comment</span>Comment <span class="comment-count" data-comment-count="apply-job"></span></button>
+          </div>
+          <div data-comment-thread="apply-job"></div>
+        </div>
+      </div>
+
+      <!-- ─── Applied Jobs ─── -->
+      <div class="screen-card">
+        <div class="screen-mockup">
+          <div class="phone-frame">
+            <div class="pf-status">9:41</div>
+            <div class="pf-appbar">Applied Jobs</div>
+            <div class="pf-body">
+              <div class="pf-list-item">
+                <div class="pf-flex-1">
+                  <div class="pf-text-bold" style="font-size:8px;">Senior Flutter Dev</div>
+                  <div class="pf-text-sm pf-text-muted">TechCorp</div>
+                </div>
+                <span class="pf-chip" style="background:#dcfce7;color:#166534;font-weight:600;">Reviewing</span>
+              </div>
+              <div class="pf-list-item">
+                <div class="pf-flex-1">
+                  <div class="pf-text-bold" style="font-size:8px;">React Native Dev</div>
+                  <div class="pf-text-sm pf-text-muted">StartupXYZ</div>
+                </div>
+                <span class="pf-chip" style="background:var(--primary-container);color:var(--on-primary-container);font-weight:600;">Submitted</span>
+              </div>
+              <div class="pf-list-item">
+                <div class="pf-flex-1">
+                  <div class="pf-text-bold" style="font-size:8px;">UI/UX Designer</div>
+                  <div class="pf-text-sm pf-text-muted">DesignLab</div>
+                </div>
+                <span class="pf-chip" style="background:#dcfce7;color:#166534;font-weight:600;">Reviewing</span>
+              </div>
+            </div>
+            <div class="pf-navbar">
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">home</span>Home</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">work</span>Browse</div>
+              <div class="pf-navbar-item active"><span class="material-symbols-rounded">description</span>Applied</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">bookmark</span>Saved</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">person</span>Profile</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">Applied Jobs</div>
+          <div class="screen-route">/jobs/applied</div>
+          <div class="screen-desc">List of submitted applications with job title, company, and current review status.</div>
+          <div class="screen-flows">
+            <span class="flow-tag from">from: Nav</span>
+            <span class="flow-tag to">to: Application Status</span>
+          </div>
+          <div class="screen-actions">
+            <span data-approval="applied-jobs"></span>
+            <button class="comment-btn" onclick="openCommentModal('applied-jobs')"><span class="material-symbols-rounded">comment</span>Comment <span class="comment-count" data-comment-count="applied-jobs"></span></button>
+          </div>
+          <div data-comment-thread="applied-jobs"></div>
+        </div>
+      </div>
+
+      <!-- ─── Saved Jobs ─── -->
+      <div class="screen-card">
+        <div class="screen-mockup">
+          <div class="phone-frame">
+            <div class="pf-status">9:41</div>
+            <div class="pf-appbar">Saved Jobs</div>
+            <div class="pf-body">
+              <div class="pf-card">
+                <div class="pf-flex-between">
+                  <div>
+                    <div class="pf-text-bold" style="font-size:8px;">Flutter Developer</div>
+                    <div class="pf-text-sm pf-text-muted">TechCorp</div>
+                  </div>
+                  <span class="material-symbols-rounded" style="font-size:12px;color:var(--primary);">bookmark</span>
+                </div>
+                <div class="pf-flex" style="margin-top:2px;"><span class="pf-chip">Full-time</span><span class="pf-chip">Remote</span></div>
+              </div>
+              <div class="pf-card">
+                <div class="pf-flex-between">
+                  <div>
+                    <div class="pf-text-bold" style="font-size:8px;">Product Manager</div>
+                    <div class="pf-text-sm pf-text-muted">BigCo Inc.</div>
+                  </div>
+                  <span class="material-symbols-rounded" style="font-size:12px;color:var(--primary);">bookmark</span>
+                </div>
+                <div class="pf-flex" style="margin-top:2px;"><span class="pf-chip">On-site</span></div>
+              </div>
+            </div>
+            <div class="pf-navbar">
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">home</span>Home</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">work</span>Browse</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">description</span>Applied</div>
+              <div class="pf-navbar-item active"><span class="material-symbols-rounded">bookmark</span>Saved</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">person</span>Profile</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">Saved Jobs</div>
+          <div class="screen-route">/jobs/saved</div>
+          <div class="screen-desc">Bookmarked jobs list. Each card shows a filled bookmark icon for quick reference.</div>
+          <div class="screen-flows">
+            <span class="flow-tag from">from: Nav</span>
+            <span class="flow-tag to">to: Job Detail</span>
+          </div>
+          <div class="screen-actions">
+            <span data-approval="saved-jobs"></span>
+            <button class="comment-btn" onclick="openCommentModal('saved-jobs')"><span class="material-symbols-rounded">comment</span>Comment <span class="comment-count" data-comment-count="saved-jobs"></span></button>
+          </div>
+          <div data-comment-thread="saved-jobs"></div>
+        </div>
+      </div>
+
+      <!-- ─── Application Status ─── -->
+      <div class="screen-card">
+        <div class="screen-mockup">
+          <div class="phone-frame">
+            <div class="pf-status">9:41</div>
+            <div class="pf-appbar"><span class="material-symbols-rounded" style="font-size:14px;">arrow_back</span> Application Status</div>
+            <div class="pf-body">
+              <div class="pf-text-bold pf-text-lg">Senior Flutter Dev</div>
+              <div class="pf-text-sm pf-text-muted">TechCorp</div>
+              <span class="pf-chip" style="background:#fef3c7;color:#92400e;font-weight:700;margin-top:2px;">Under Review</span>
+              <div class="pf-divider pf-mt-4"></div>
+              <div class="pf-flex-col" style="gap:0;">
+                <div class="pf-flex" style="align-items:center;gap:6px;">
+                  <div style="width:10px;height:10px;border-radius:50%;background:var(--primary);"></div>
+                  <div class="pf-text-sm pf-text-bold">Submitted</div>
+                </div>
+                <div style="width:2px;height:12px;background:var(--primary);margin-left:4px;"></div>
+                <div class="pf-flex" style="align-items:center;gap:6px;">
+                  <div style="width:10px;height:10px;border-radius:50%;background:var(--primary);"></div>
+                  <div class="pf-text-sm pf-text-bold">Reviewing</div>
+                </div>
+                <div style="width:2px;height:12px;background:var(--outline-variant);margin-left:4px;"></div>
+                <div class="pf-flex" style="align-items:center;gap:6px;">
+                  <div style="width:10px;height:10px;border-radius:50%;background:var(--outline-variant);"></div>
+                  <div class="pf-text-sm pf-text-muted">Decision</div>
+                </div>
+              </div>
+              <div class="pf-divider pf-mt-4"></div>
+              <div class="pf-text-bold" style="font-size:9px;">Notes</div>
+              <div class="pf-text-sm pf-text-muted">Your application is currently being reviewed by the hiring team.</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">Application Status</div>
+          <div class="screen-route">/applications/:id/status</div>
+          <div class="screen-desc">Tracks application progress through a timeline: Submitted, Reviewing, Decision. Shows status badge and notes.</div>
+          <div class="screen-flows">
+            <span class="flow-tag from">from: Applied Jobs</span>
+          </div>
+          <div class="screen-actions">
+            <span data-approval="application-status"></span>
+            <button class="comment-btn" onclick="openCommentModal('application-status')"><span class="material-symbols-rounded">comment</span>Comment <span class="comment-count" data-comment-count="application-status"></span></button>
+          </div>
+          <div data-comment-thread="application-status"></div>
+        </div>
+      </div>
+
+      <!-- ─── Write Assessment ─── -->
+      <div class="screen-card">
+        <div class="screen-mockup">
+          <div class="phone-frame">
+            <div class="pf-status">9:41</div>
+            <div class="pf-appbar"><span class="material-symbols-rounded" style="font-size:14px;">arrow_back</span> Assessment</div>
+            <div class="pf-body">
+              <div class="pf-text-sm pf-text-muted">Question 1 of 5</div>
+              <div style="height:3px;background:var(--surface-container-highest);border-radius:2px;overflow:hidden;">
+                <div style="width:20%;height:100%;background:var(--primary);border-radius:2px;"></div>
+              </div>
+              <div class="pf-text-bold" style="font-size:9px;margin-top:4px;">Describe your experience with state management in Flutter.</div>
+              <div class="pf-input" style="height:80px;vertical-align:top;">Type your answer here...</div>
+              <div style="flex:1;"></div>
+              <div class="pf-btn">Next</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">Write Assessment</div>
+          <div class="screen-route">/assessments/:id</div>
+          <div class="screen-desc">Assessment writing screen with progress indicator, question text, answer textarea, and navigation.</div>
+          <div class="screen-flows">
+            <span class="flow-tag from">from: Apply Job</span>
+            <span class="flow-tag to">to: Applied Jobs</span>
+          </div>
+          <div class="screen-actions">
+            <span data-approval="write-assessment"></span>
+            <button class="comment-btn" onclick="openCommentModal('write-assessment')"><span class="material-symbols-rounded">comment</span>Comment <span class="comment-count" data-comment-count="write-assessment"></span></button>
+          </div>
+          <div data-comment-thread="write-assessment"></div>
+        </div>
+      </div>
+
+      <!-- ─── Jobseeker Profile Tab ─── -->
+      <div class="screen-card">
+        <div class="screen-mockup">
+          <div class="phone-frame">
+            <div class="pf-status">9:41</div>
+            <div class="pf-appbar">Profile</div>
+            <div class="pf-body" style="align-items:center;">
+              <div class="pf-avatar" style="width:36px;height:36px;font-size:14px;">JD</div>
+              <div class="pf-text-bold" style="text-align:center;">John Doe</div>
+              <div class="pf-text-sm pf-text-muted" style="text-align:center;">john@email.com</div>
+              <div class="pf-btn-outline" style="font-size:7px;padding:3px 10px;">Edit Profile</div>
+              <div style="width:100%;margin-top:4px;">
+                <div class="pf-list-item"><span class="material-symbols-rounded" style="font-size:12px;">settings</span><span class="pf-text-sm">Settings</span></div>
+                <div class="pf-list-item"><span class="material-symbols-rounded" style="font-size:12px;">privacy_tip</span><span class="pf-text-sm">Privacy Policy</span></div>
+                <div class="pf-list-item"><span class="material-symbols-rounded" style="font-size:12px;">description</span><span class="pf-text-sm">Terms & Conditions</span></div>
+                <div class="pf-list-item" style="border-bottom:none;"><span class="material-symbols-rounded" style="font-size:12px;color:var(--error);">logout</span><span class="pf-text-sm" style="color:var(--error);">Logout</span></div>
+              </div>
+            </div>
+            <div class="pf-navbar">
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">home</span>Home</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">work</span>Browse</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">description</span>Applied</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">bookmark</span>Saved</div>
+              <div class="pf-navbar-item active"><span class="material-symbols-rounded">person</span>Profile</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">Jobseeker Profile Tab</div>
+          <div class="screen-route">/profile</div>
+          <div class="screen-desc">Profile tab with avatar, user info, edit button, and settings/policy links. Logout at the bottom.</div>
+          <div class="screen-flows">
+            <span class="flow-tag from">from: Nav</span>
+            <span class="flow-tag to">to: Complete Profile</span>
+            <span class="flow-tag to">to: Policy screens</span>
+          </div>
+          <div class="screen-actions">
+            <span data-approval="jobseeker-profile-tab"></span>
+            <button class="comment-btn" onclick="openCommentModal('jobseeker-profile-tab')"><span class="material-symbols-rounded">comment</span>Comment <span class="comment-count" data-comment-count="jobseeker-profile-tab"></span></button>
+          </div>
+          <div data-comment-thread="jobseeker-profile-tab"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="commentModal">
+    <div class="modal">
+      <div class="modal-header"><h3>Add Comment</h3><button class="modal-close" onclick="closeCommentModal()">&times;</button></div>
+      <div class="modal-body">
+        <input type="text" id="commentAuthor" placeholder="Your name" class="input-field">
+        <textarea id="commentText" placeholder="Write your comment..." class="input-field textarea" rows="4"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-text" onclick="closeCommentModal()">Cancel</button>
+        <button class="btn btn-filled" onclick="submitComment()">Post Comment</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/comments.js"></script>
+  <script src="js/approvals.js"></script>
+  <script src="js/layout.js"></script>
+</body>
+</html>

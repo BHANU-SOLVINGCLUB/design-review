@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobsNext — Navigation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="page-content">
+    <div class="page-header">
+      <h1>Navigation</h1>
+      <p class="page-subtitle">M3 NavigationBar and AppBar configurations</p>
+    </div>
+
+    <!-- Jobseeker AppBar -->
+    <div class="component-section">
+      <div class="component-label">Jobseeker AppBar</div>
+      <div class="component-row" style="flex-direction:column;align-items:stretch;">
+        <div class="appbar-preview">
+          <button class="btn btn-icon" style="margin:0;padding:8px;height:auto;width:auto;"><span class="material-symbols-rounded">arrow_back</span></button>
+          <span class="appbar-title">Browse Jobs</span>
+          <div style="display:flex;gap:4px;">
+            <button class="btn btn-icon" style="margin:0;padding:8px;height:auto;width:auto;"><span class="material-symbols-rounded">filter_list</span></button>
+            <button class="btn btn-icon" style="margin:0;padding:8px;height:auto;width:auto;"><span class="material-symbols-rounded">search</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Employer AppBar -->
+    <div class="component-section employer-theme">
+      <div class="component-label">Employer AppBar</div>
+      <div class="component-row" style="flex-direction:column;align-items:stretch;">
+        <div class="appbar-preview">
+          <button class="btn btn-icon" style="margin:0;padding:8px;height:auto;width:auto;"><span class="material-symbols-rounded">arrow_back</span></button>
+          <span class="appbar-title">Dashboard</span>
+          <div style="display:flex;gap:4px;">
+            <button class="btn btn-icon" style="margin:0;padding:8px;height:auto;width:auto;"><span class="material-symbols-rounded">notifications</span></button>
+            <button class="btn btn-icon" style="margin:0;padding:8px;height:auto;width:auto;"><span class="material-symbols-rounded">settings</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Jobseeker NavigationBar -->
+    <div class="component-section">
+      <div class="component-label">Jobseeker NavigationBar</div>
+      <div class="component-row" style="flex-direction:column;align-items:stretch;">
+        <div class="navbar-preview">
+          <div class="navbar">
+            <div class="navbar-item active">
+              <span class="material-symbols-rounded">home</span>
+              <span class="navbar-item-label">Home</span>
+            </div>
+            <div class="navbar-item">
+              <span class="material-symbols-rounded">search</span>
+              <span class="navbar-item-label">Browse</span>
+            </div>
+            <div class="navbar-item">
+              <span class="material-symbols-rounded">bookmark</span>
+              <span class="navbar-item-label">Saved</span>
+            </div>
+            <div class="navbar-item">
+              <span class="material-symbols-rounded">assignment</span>
+              <span class="navbar-item-label">Applied</span>
+            </div>
+            <div class="navbar-item">
+              <span class="material-symbols-rounded">person</span>
+              <span class="navbar-item-label">Profile</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Employer NavigationBar -->
+    <div class="component-section employer-theme">
+      <div class="component-label">Employer NavigationBar</div>
+      <div class="component-row" style="flex-direction:column;align-items:stretch;">
+        <div class="navbar-preview">
+          <div class="navbar">
+            <div class="navbar-item active">
+              <span class="material-symbols-rounded">dashboard</span>
+              <span class="navbar-item-label">Dashboard</span>
+            </div>
+            <div class="navbar-item">
+              <span class="material-symbols-rounded">add_circle</span>
+              <span class="navbar-item-label">Post Job</span>
+            </div>
+            <div class="navbar-item">
+              <span class="material-symbols-rounded">work</span>
+              <span class="navbar-item-label">Jobs</span>
+            </div>
+            <div class="navbar-item">
+              <span class="material-symbols-rounded">assignment_turned_in</span>
+              <span class="navbar-item-label">Assessments</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Comment Modal -->
+  <div class="modal-overlay" id="commentModal">
+    <div class="modal">
+      <div class="modal-header"><h3>Add Comment</h3><button class="modal-close" onclick="closeCommentModal()">&times;</button></div>
+      <div class="modal-body">
+        <input type="text" id="commentAuthor" placeholder="Your name" class="input-field">
+        <textarea id="commentText" placeholder="Write your comment..." class="input-field textarea" rows="4"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-text" onclick="closeCommentModal()">Cancel</button>
+        <button class="btn btn-filled" onclick="submitComment()">Post Comment</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/comments.js"></script>
+  <script src="js/approvals.js"></script>
+  <script src="js/layout.js"></script>
+</body>
+</html>

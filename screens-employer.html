@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobsNext — Employer Screens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="page-content" class="employer-theme">
+    <div class="page-header">
+      <h2>Employer Screens</h2>
+      <p>Job management, candidate review, and assessments</p>
+    </div>
+
+    <div class="grid grid-2">
+
+      <!-- ─── Employer Dashboard ─── -->
+      <div class="screen-card">
+        <div class="screen-mockup">
+          <div class="phone-frame">
+            <div class="pf-status">9:41</div>
+            <div class="pf-appbar">Dashboard</div>
+            <div class="pf-body">
+              <div class="pf-card" style="background:var(--primary-container);">
+                <div class="pf-text-bold" style="font-size:9px;color:var(--on-primary-container);">Welcome, TechCorp!</div>
+                <div class="pf-text-sm" style="color:var(--on-primary-container);opacity:0.8;">Manage your jobs and candidates</div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+                <div class="pf-stat-card"><div class="pf-stat-number">5</div><div class="pf-text-sm pf-text-muted">Active Jobs</div></div>
+                <div class="pf-stat-card"><div class="pf-stat-number">23</div><div class="pf-text-sm pf-text-muted">Applications</div></div>
+                <div class="pf-stat-card"><div class="pf-stat-number">3</div><div class="pf-text-sm pf-text-muted">Assessments</div></div>
+                <div class="pf-stat-card"><div class="pf-stat-number">150</div><div class="pf-text-sm pf-text-muted">Views</div></div>
+              </div>
+              <div class="pf-text-bold pf-mt-4" style="font-size:9px;">Recent Applications</div>
+              <div class="pf-list-item">
+                <div class="pf-avatar" style="width:16px;height:16px;font-size:7px;">JS</div>
+                <div class="pf-flex-1"><div class="pf-text-sm pf-text-bold">Jane Smith</div></div>
+                <span class="pf-chip">New</span>
+              </div>
+            </div>
+            <div class="pf-navbar">
+              <div class="pf-navbar-item active"><span class="material-symbols-rounded">dashboard</span>Dashboard</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">add_circle</span>Post Job</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">work</span>Jobs</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">quiz</span>Assess</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">person</span>Profile</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">Employer Dashboard</div>
+          <div class="screen-route">/employer/dashboard</div>
+          <div class="screen-desc">Main employer landing screen with welcome card, 2x2 stat grid, and recent applications list.</div>
+          <div class="screen-flows">
+            <span class="flow-tag to">to: Post Job</span>
+            <span class="flow-tag to">to: Job Postings</span>
+            <span class="flow-tag to">to: Candidates</span>
+          </div>
+          <div class="screen-actions">
+            <span data-approval="employer-dashboard"></span>
+            <button class="comment-btn" onclick="openCommentModal('employer-dashboard')"><span class="material-symbols-rounded">comment</span>Comment <span class="comment-count" data-comment-count="employer-dashboard"></span></button>
+          </div>
+          <div data-comment-thread="employer-dashboard"></div>
+        </div>
+      </div>
+
+      <!-- ─── Post Job ─── -->
+      <div class="screen-card">
+        <div class="screen-mockup">
+          <div class="phone-frame">
+            <div class="pf-status">9:41</div>
+            <div class="pf-appbar">Post a Job</div>
+            <div class="pf-body">
+              <div class="pf-text-bold" style="font-size:8px;">Job Title</div>
+              <div class="pf-input">e.g. Senior Flutter Dev</div>
+              <div class="pf-text-bold" style="font-size:8px;">Company</div>
+              <div class="pf-input">e.g. TechCorp</div>
+              <div class="pf-text-bold" style="font-size:8px;">Location</div>
+              <div class="pf-input">e.g. San Francisco, CA</div>
+              <div class="pf-text-bold" style="font-size:8px;">Employment Type</div>
+              <div class="pf-flex-wrap">
+                <span class="pf-chip" style="background:var(--primary-container);color:var(--on-primary-container);">Full-time</span>
+                <span class="pf-chip">Part-time</span>
+                <span class="pf-chip">Contract</span>
+              </div>
+              <div class="pf-text-bold" style="font-size:8px;">Salary Range</div>
+              <div class="pf-flex" style="gap:4px;">
+                <div class="pf-input pf-flex-1">Min</div>
+                <div class="pf-input pf-flex-1">Max</div>
+              </div>
+              <div class="pf-btn pf-mt-4">Post Job</div>
+            </div>
+            <div class="pf-navbar">
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">dashboard</span>Dashboard</div>
+              <div class="pf-navbar-item active"><span class="material-symbols-rounded">add_circle</span>Post Job</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">work</span>Jobs</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">quiz</span>Assess</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">person</span>Profile</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">Post Job</div>
+          <div class="screen-route">/employer/post-job</div>
+          <div class="screen-desc">Job posting form with title, company, location, employment type chips, and salary range inputs.</div>
+          <div class="screen-flows">
+            <span class="flow-tag from">from: Dashboard</span>
+            <span class="flow-tag from">from: Nav</span>
+            <span class="flow-tag to">to: Job Postings</span>
+          </div>
+          <div class="screen-actions">
+            <span data-approval="post-job"></span>
+            <button class="comment-btn" onclick="openCommentModal('post-job')"><span class="material-symbols-rounded">comment</span>Comment <span class="comment-count" data-comment-count="post-job"></span></button>
+          </div>
+          <div data-comment-thread="post-job"></div>
+        </div>
+      </div>
+
+      <!-- ─── Job Postings ─── -->
+      <div class="screen-card">
+        <div class="screen-mockup">
+          <div class="phone-frame">
+            <div class="pf-status">9:41</div>
+            <div class="pf-appbar">My Jobs</div>
+            <div class="pf-body">
+              <div class="pf-card">
+                <div class="pf-flex-between">
+                  <div class="pf-text-bold" style="font-size:8px;">Senior Flutter Dev</div>
+                  <span class="pf-chip" style="background:#dcfce7;color:#166534;font-weight:600;">Active</span>
+                </div>
+                <div class="pf-flex-between pf-mt-4">
+                  <span class="pf-text-sm pf-text-muted">12 candidates</span>
+                  <span class="pf-text-sm pf-text-primary">View</span>
+                </div>
+              </div>
+              <div class="pf-card">
+                <div class="pf-flex-between">
+                  <div class="pf-text-bold" style="font-size:8px;">React Developer</div>
+                  <span class="pf-chip" style="background:var(--surface-container-highest);color:var(--on-surface-variant);font-weight:600;">Closed</span>
+                </div>
+                <div class="pf-flex-between pf-mt-4">
+                  <span class="pf-text-sm pf-text-muted">8 candidates</span>
+                  <span class="pf-text-sm pf-text-primary">View</span>
+                </div>
+              </div>
+            </div>
+            <div class="pf-navbar">
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">dashboard</span>Dashboard</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">add_circle</span>Post Job</div>
+              <div class="pf-navbar-item active"><span class="material-symbols-rounded">work</span>Jobs</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">quiz</span>Assess</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">person</span>Profile</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">Job Postings</div>
+          <div class="screen-route">/employer/job-postings</div>
+          <div class="screen-desc">List of employer's posted jobs with status chips (Active/Closed) and candidate counts.</div>
+          <div class="screen-flows">
+            <span class="flow-tag from">from: Nav</span>
+            <span class="flow-tag to">to: View Candidates</span>
+            <span class="flow-tag to">to: Edit Job</span>
+          </div>
+          <div class="screen-actions">
+            <span data-approval="job-postings"></span>
+            <button class="comment-btn" onclick="openCommentModal('job-postings')"><span class="material-symbols-rounded">comment</span>Comment <span class="comment-count" data-comment-count="job-postings"></span></button>
+          </div>
+          <div data-comment-thread="job-postings"></div>
+        </div>
+      </div>
+
+      <!-- ─── View Candidates ─── -->
+      <div class="screen-card">
+        <div class="screen-mockup">
+          <div class="phone-frame">
+            <div class="pf-status">9:41</div>
+            <div class="pf-appbar"><span class="material-symbols-rounded" style="font-size:14px;">arrow_back</span> Candidates</div>
+            <div class="pf-body">
+              <div class="pf-text-bold" style="font-size:9px;">Senior Flutter Dev</div>
+              <div class="pf-list-item">
+                <div class="pf-avatar" style="width:18px;height:18px;font-size:7px;">JS</div>
+                <div class="pf-flex-1">
+                  <div class="pf-text-sm pf-text-bold">Jane Smith</div>
+                  <div class="pf-text-sm pf-text-muted">Applied 2d ago</div>
+                </div>
+                <span class="pf-chip" style="background:#dcfce7;color:#166534;">New</span>
+              </div>
+              <div class="pf-list-item">
+                <div class="pf-avatar" style="width:18px;height:18px;font-size:7px;">MJ</div>
+                <div class="pf-flex-1">
+                  <div class="pf-text-sm pf-text-bold">Mark Johnson</div>
+                  <div class="pf-text-sm pf-text-muted">Applied 3d ago</div>
+                </div>
+                <span class="pf-chip" style="background:#fef3c7;color:#92400e;">Reviewing</span>
+              </div>
+              <div class="pf-list-item" style="border-bottom:none;">
+                <div class="pf-avatar" style="width:18px;height:18px;font-size:7px;">AL</div>
+                <div class="pf-flex-1">
+                  <div class="pf-text-sm pf-text-bold">Amy Lee</div>
+                  <div class="pf-text-sm pf-text-muted">Applied 5d ago</div>
+                </div>
+                <span class="pf-chip" style="background:var(--primary-container);color:var(--on-primary-container);">Shortlisted</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">View Candidates</div>
+          <div class="screen-route">/employer/job-postings/:id/candidates</div>
+          <div class="screen-desc">Candidate list for a specific job posting. Shows avatar, name, application date, and status.</div>
+          <div class="screen-flows">
+            <span class="flow-tag from">from: Job Postings</span>
+            <span class="flow-tag to">to: Candidate Detail</span>
+          </div>
+          <div class="screen-actions">
+            <span data-approval="view-candidates"></span>
+            <button class="comment-btn" onclick="openCommentModal('view-candidates')"><span class="material-symbols-rounded">comment</span>Comment <span class="comment-count" data-comment-count="view-candidates"></span></button>
+          </div>
+          <div data-comment-thread="view-candidates"></div>
+        </div>
+      </div>
+
+      <!-- ─── Candidate Detail ─── -->
+      <div class="screen-card">
+        <div class="screen-mockup">
+          <div class="phone-frame">
+            <div class="pf-status">9:41</div>
+            <div class="pf-appbar"><span class="material-symbols-rounded" style="font-size:14px;">arrow_back</span> Candidate</div>
+            <div class="pf-body" style="align-items:center;">
+              <div class="pf-avatar" style="width:32px;height:32px;font-size:12px;">JS</div>
+              <div class="pf-text-bold" style="text-align:center;">Jane Smith</div>
+              <div class="pf-text-sm pf-text-muted" style="text-align:center;">jane@email.com</div>
+              <div style="width:100%;text-align:left;">
+                <div class="pf-text-bold pf-mt-4" style="font-size:8px;">Cover Letter</div>
+                <div class="pf-text-sm pf-text-muted" style="line-height:1.4;">I am excited to apply for this position. With 5 years of Flutter experience...</div>
+                <div class="pf-divider pf-mt-4 pf-mb-4"></div>
+                <div class="pf-text-bold" style="font-size:8px;">Links</div>
+                <div class="pf-text-sm pf-text-primary">LinkedIn Profile</div>
+                <div class="pf-text-sm pf-text-primary">GitHub Profile</div>
+                <div class="pf-divider pf-mt-4 pf-mb-4"></div>
+                <div class="pf-text-bold" style="font-size:8px;">Assessment Score</div>
+                <span class="pf-chip" style="background:#dcfce7;color:#166534;font-weight:700;">85/100</span>
+              </div>
+              <div class="pf-flex pf-mt-4" style="width:100%;gap:6px;">
+                <div class="pf-btn pf-flex-1">Shortlist</div>
+                <div class="pf-btn-outline pf-flex-1" style="color:var(--error);border-color:var(--error);">Reject</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">Candidate Detail</div>
+          <div class="screen-route">/employer/job-postings/:jobId/candidates/:appId</div>
+          <div class="screen-desc">Full candidate profile with cover letter, external links, assessment score, and action buttons.</div>
+          <div class="screen-flows">
+            <span class="flow-tag from">from: View Candidates</span>
+          </div>
+          <div class="screen-actions">
+            <span data-approval="candidate-detail"></span>
+            <button class="comment-btn" onclick="openCommentModal('candidate-detail')"><span class="material-symbols-rounded">comment</span>Comment <span class="comment-count" data-comment-count="candidate-detail"></span></button>
+          </div>
+          <div data-comment-thread="candidate-detail"></div>
+        </div>
+      </div>
+
+      <!-- ─── Assessments ─── -->
+      <div class="screen-card">
+        <div class="screen-mockup">
+          <div class="phone-frame">
+            <div class="pf-status">9:41</div>
+            <div class="pf-appbar">Assessments</div>
+            <div class="pf-body">
+              <div class="pf-card">
+                <div class="pf-text-bold" style="font-size:8px;">Flutter Technical Test</div>
+                <div class="pf-flex-between pf-mt-4">
+                  <span class="pf-text-sm pf-text-muted">5 questions</span>
+                  <span class="pf-text-sm pf-text-muted">12 candidates</span>
+                </div>
+              </div>
+              <div class="pf-card">
+                <div class="pf-text-bold" style="font-size:8px;">Culture Fit Survey</div>
+                <div class="pf-flex-between pf-mt-4">
+                  <span class="pf-text-sm pf-text-muted">3 questions</span>
+                  <span class="pf-text-sm pf-text-muted">8 candidates</span>
+                </div>
+              </div>
+            </div>
+            <div class="pf-navbar">
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">dashboard</span>Dashboard</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">add_circle</span>Post Job</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">work</span>Jobs</div>
+              <div class="pf-navbar-item active"><span class="material-symbols-rounded">quiz</span>Assess</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">person</span>Profile</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">Assessments</div>
+          <div class="screen-route">/employer/assessments</div>
+          <div class="screen-desc">List of created assessments with question count and candidate participation stats.</div>
+          <div class="screen-flows">
+            <span class="flow-tag from">from: Nav</span>
+            <span class="flow-tag to">to: Create Assessment</span>
+            <span class="flow-tag to">to: Assessment Candidates</span>
+          </div>
+          <div class="screen-actions">
+            <span data-approval="assessments"></span>
+            <button class="comment-btn" onclick="openCommentModal('assessments')"><span class="material-symbols-rounded">comment</span>Comment <span class="comment-count" data-comment-count="assessments"></span></button>
+          </div>
+          <div data-comment-thread="assessments"></div>
+        </div>
+      </div>
+
+      <!-- ─── Create Assessment ─── -->
+      <div class="screen-card">
+        <div class="screen-mockup">
+          <div class="phone-frame">
+            <div class="pf-status">9:41</div>
+            <div class="pf-appbar"><span class="material-symbols-rounded" style="font-size:14px;">arrow_back</span> Create Assessment</div>
+            <div class="pf-body">
+              <div class="pf-text-bold" style="font-size:8px;">Assessment Title</div>
+              <div class="pf-input">e.g. Flutter Technical Test</div>
+              <div class="pf-divider pf-mt-4"></div>
+              <div class="pf-text-bold pf-mt-4" style="font-size:8px;">Add Question</div>
+              <div class="pf-input" style="height:50px;">Write your question here...</div>
+              <div class="pf-btn-outline" style="font-size:7px;">+ Add Question</div>
+              <div style="flex:1;"></div>
+              <div class="pf-btn">Save Assessment</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">Create Assessment</div>
+          <div class="screen-route">/employer/assessments/create</div>
+          <div class="screen-desc">Form to create a new assessment with title and dynamically added questions.</div>
+          <div class="screen-flows">
+            <span class="flow-tag from">from: Assessments</span>
+            <span class="flow-tag to">to: Assessments</span>
+          </div>
+          <div class="screen-actions">
+            <span data-approval="create-assessment"></span>
+            <button class="comment-btn" onclick="openCommentModal('create-assessment')"><span class="material-symbols-rounded">comment</span>Comment <span class="comment-count" data-comment-count="create-assessment"></span></button>
+          </div>
+          <div data-comment-thread="create-assessment"></div>
+        </div>
+      </div>
+
+      <!-- ─── Assessment Candidates ─── -->
+      <div class="screen-card">
+        <div class="screen-mockup">
+          <div class="phone-frame">
+            <div class="pf-status">9:41</div>
+            <div class="pf-appbar"><span class="material-symbols-rounded" style="font-size:14px;">arrow_back</span> Candidates</div>
+            <div class="pf-body">
+              <div class="pf-text-bold" style="font-size:9px;">Flutter Technical Test</div>
+              <div class="pf-list-item">
+                <div class="pf-avatar" style="width:18px;height:18px;font-size:7px;">JS</div>
+                <div class="pf-flex-1">
+                  <div class="pf-text-sm pf-text-bold">Jane Smith</div>
+                  <div class="pf-text-sm pf-text-muted">Submitted</div>
+                </div>
+                <span class="pf-chip" style="background:#dcfce7;color:#166534;font-weight:600;">85/100</span>
+              </div>
+              <div class="pf-list-item">
+                <div class="pf-avatar" style="width:18px;height:18px;font-size:7px;">MJ</div>
+                <div class="pf-flex-1">
+                  <div class="pf-text-sm pf-text-bold">Mark Johnson</div>
+                  <div class="pf-text-sm pf-text-muted">Submitted</div>
+                </div>
+                <span class="pf-chip" style="background:#fef3c7;color:#92400e;font-weight:600;">72/100</span>
+              </div>
+              <div class="pf-list-item" style="border-bottom:none;">
+                <div class="pf-avatar" style="width:18px;height:18px;font-size:7px;">AL</div>
+                <div class="pf-flex-1">
+                  <div class="pf-text-sm pf-text-bold">Amy Lee</div>
+                  <div class="pf-text-sm pf-text-muted">Pending</div>
+                </div>
+                <span class="pf-chip">--</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">Assessment Candidates</div>
+          <div class="screen-route">/employer/assessments/:id/candidates</div>
+          <div class="screen-desc">Candidates who have taken or are pending an assessment, with submission status and scores.</div>
+          <div class="screen-flows">
+            <span class="flow-tag from">from: Assessments</span>
+            <span class="flow-tag to">to: Assessment Review</span>
+          </div>
+          <div class="screen-actions">
+            <span data-approval="assessment-candidates"></span>
+            <button class="comment-btn" onclick="openCommentModal('assessment-candidates')"><span class="material-symbols-rounded">comment</span>Comment <span class="comment-count" data-comment-count="assessment-candidates"></span></button>
+          </div>
+          <div data-comment-thread="assessment-candidates"></div>
+        </div>
+      </div>
+
+      <!-- ─── Assessment Review ─── -->
+      <div class="screen-card">
+        <div class="screen-mockup">
+          <div class="phone-frame">
+            <div class="pf-status">9:41</div>
+            <div class="pf-appbar"><span class="material-symbols-rounded" style="font-size:14px;">arrow_back</span> Review</div>
+            <div class="pf-body">
+              <div class="pf-text-bold" style="font-size:9px;">Jane Smith</div>
+              <div class="pf-divider"></div>
+              <div class="pf-text-bold pf-mt-4" style="font-size:8px;">Q1: Describe your experience with state management in Flutter.</div>
+              <div class="pf-card" style="background:var(--surface-container-highest);">
+                <div class="pf-text-sm" style="line-height:1.4;">I have extensive experience with BLoC, Riverpod, and Provider for state management...</div>
+              </div>
+              <div class="pf-flex-between">
+                <span class="pf-text-sm pf-text-bold">AI Score</span>
+                <span class="pf-chip" style="background:#dcfce7;color:#166534;font-weight:700;">85/100</span>
+              </div>
+              <div class="pf-divider"></div>
+              <div class="pf-text-bold" style="font-size:8px;">Reviewer Notes</div>
+              <div class="pf-input" style="height:40px;">Add your notes...</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">Assessment Review</div>
+          <div class="screen-route">/employer/assessments/:assessmentId/candidates/:candidateId/review</div>
+          <div class="screen-desc">Detailed review of a candidate's assessment answers with AI scoring and reviewer notes field.</div>
+          <div class="screen-flows">
+            <span class="flow-tag from">from: Assessment Candidates</span>
+          </div>
+          <div class="screen-actions">
+            <span data-approval="assessment-review"></span>
+            <button class="comment-btn" onclick="openCommentModal('assessment-review')"><span class="material-symbols-rounded">comment</span>Comment <span class="comment-count" data-comment-count="assessment-review"></span></button>
+          </div>
+          <div data-comment-thread="assessment-review"></div>
+        </div>
+      </div>
+
+      <!-- ─── Employer Profile ─── -->
+      <div class="screen-card">
+        <div class="screen-mockup">
+          <div class="phone-frame">
+            <div class="pf-status">9:41</div>
+            <div class="pf-appbar">Profile</div>
+            <div class="pf-body" style="align-items:center;">
+              <div class="pf-avatar" style="width:36px;height:36px;font-size:14px;">TC</div>
+              <div class="pf-text-bold" style="text-align:center;">TechCorp</div>
+              <div class="pf-text-sm pf-text-muted" style="text-align:center;">hr@techcorp.com</div>
+              <div class="pf-btn-outline" style="font-size:7px;padding:3px 10px;">Edit Profile</div>
+              <div style="width:100%;margin-top:4px;">
+                <div class="pf-list-item"><span class="material-symbols-rounded" style="font-size:12px;">settings</span><span class="pf-text-sm">Settings</span></div>
+                <div class="pf-list-item"><span class="material-symbols-rounded" style="font-size:12px;">support_agent</span><span class="pf-text-sm">Contact Support</span></div>
+                <div class="pf-list-item"><span class="material-symbols-rounded" style="font-size:12px;">privacy_tip</span><span class="pf-text-sm">Privacy Policy</span></div>
+                <div class="pf-list-item"><span class="material-symbols-rounded" style="font-size:12px;">description</span><span class="pf-text-sm">Terms & Conditions</span></div>
+                <div class="pf-list-item" style="border-bottom:none;"><span class="material-symbols-rounded" style="font-size:12px;color:var(--error);">logout</span><span class="pf-text-sm" style="color:var(--error);">Logout</span></div>
+              </div>
+            </div>
+            <div class="pf-navbar">
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">dashboard</span>Dashboard</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">add_circle</span>Post Job</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">work</span>Jobs</div>
+              <div class="pf-navbar-item"><span class="material-symbols-rounded">quiz</span>Assess</div>
+              <div class="pf-navbar-item active"><span class="material-symbols-rounded">person</span>Profile</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">Employer Profile</div>
+          <div class="screen-route">/employer/profile</div>
+          <div class="screen-desc">Company profile screen with avatar, company info, edit button, and settings/support links.</div>
+          <div class="screen-flows">
+            <span class="flow-tag from">from: Dashboard</span>
+          </div>
+          <div class="screen-actions">
+            <span data-approval="employer-profile"></span>
+            <button class="comment-btn" onclick="openCommentModal('employer-profile')"><span class="material-symbols-rounded">comment</span>Comment <span class="comment-count" data-comment-count="employer-profile"></span></button>
+          </div>
+          <div data-comment-thread="employer-profile"></div>
+        </div>
+      </div>
+
+      <!-- ─── Contact Support ─── -->
+      <div class="screen-card">
+        <div class="screen-mockup">
+          <div class="phone-frame">
+            <div class="pf-status">9:41</div>
+            <div class="pf-appbar"><span class="material-symbols-rounded" style="font-size:14px;">arrow_back</span> Contact Support</div>
+            <div class="pf-body">
+              <div class="pf-text-bold" style="font-size:8px;">Subject</div>
+              <div class="pf-input">What do you need help with?</div>
+              <div class="pf-text-bold" style="font-size:8px;">Message</div>
+              <div class="pf-input" style="height:100px;">Describe your issue in detail...</div>
+              <div style="flex:1;"></div>
+              <div class="pf-btn">Send</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">Contact Support</div>
+          <div class="screen-route">/employer/contact</div>
+          <div class="screen-desc">Support contact form with subject line and message body. Sends inquiry to support team.</div>
+          <div class="screen-flows">
+            <span class="flow-tag from">from: Profile</span>
+          </div>
+          <div class="screen-actions">
+            <span data-approval="contact-support"></span>
+            <button class="comment-btn" onclick="openCommentModal('contact-support')"><span class="material-symbols-rounded">comment</span>Comment <span class="comment-count" data-comment-count="contact-support"></span></button>
+          </div>
+          <div data-comment-thread="contact-support"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="commentModal">
+    <div class="modal">
+      <div class="modal-header"><h3>Add Comment</h3><button class="modal-close" onclick="closeCommentModal()">&times;</button></div>
+      <div class="modal-body">
+        <input type="text" id="commentAuthor" placeholder="Your name" class="input-field">
+        <textarea id="commentText" placeholder="Write your comment..." class="input-field textarea" rows="4"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-text" onclick="closeCommentModal()">Cancel</button>
+        <button class="btn btn-filled" onclick="submitComment()">Post Comment</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/comments.js"></script>
+  <script src="js/approvals.js"></script>
+  <script src="js/layout.js"></script>
+</body>
+</html>

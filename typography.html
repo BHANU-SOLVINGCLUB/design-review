@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobsNext — Typography Scale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="page-content">
+    <div class="page-header">
+      <h2>Typography Scale</h2>
+      <p>Poppins font family — M3 Text Theme and legacy JnTypography styles</p>
+    </div>
+
+    <div class="section">
+      <h4 class="section-title"><span class="material-symbols-rounded">text_fields</span> M3 Text Theme</h4>
+      <div id="m3-type"></div>
+    </div>
+
+    <div class="section">
+      <h4 class="section-title"><span class="material-symbols-rounded">history</span> Legacy JnTypography</h4>
+      <div id="legacy-type"></div>
+    </div>
+  </div>
+
+  <!-- Comment Modal -->
+  <div class="modal-overlay" id="commentModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add Comment</h3>
+        <button class="modal-close" onclick="closeCommentModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="commentAuthor" placeholder="Your name" class="input-field">
+        <textarea id="commentText" placeholder="Write your comment..." class="input-field textarea" rows="4"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-text" onclick="closeCommentModal()">Cancel</button>
+        <button class="btn btn-filled" onclick="submitComment()">Post Comment</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/comments.js"></script>
+  <script src="js/approvals.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    const sampleText = 'The quick brown fox jumps over the lazy dog';
+
+    const m3Styles = [
+      { name: 'Display Large', size: '57px', weight: 400 },
+      { name: 'Display Medium', size: '45px', weight: 400 },
+      { name: 'Display Small', size: '36px', weight: 400 },
+      { name: 'Headline Large', size: '32px', weight: 400 },
+      { name: 'Headline Medium', size: '28px', weight: 400 },
+      { name: 'Headline Small', size: '24px', weight: 400 },
+      { name: 'Title Large', size: '22px', weight: 500 },
+      { name: 'Title Medium', size: '16px', weight: 500 },
+      { name: 'Title Small', size: '14px', weight: 500 },
+      { name: 'Body Large', size: '16px', weight: 400 },
+      { name: 'Body Medium', size: '14px', weight: 400 },
+      { name: 'Body Small', size: '12px', weight: 400 },
+      { name: 'Label Large', size: '14px', weight: 500 },
+      { name: 'Label Medium', size: '12px', weight: 500 },
+      { name: 'Label Small', size: '11px', weight: 500 },
+    ];
+
+    const legacyStyles = [
+      { name: 'heading1', size: '40px', weight: 800, lh: '1.1' },
+      { name: 'heading2', size: '32px', weight: 700, lh: '1.15' },
+      { name: 'heading3', size: '24px', weight: 700, lh: '1.2' },
+      { name: 'heading4', size: '18px', weight: 600, lh: '1.3' },
+      { name: 'bodyText', size: '15px', weight: 400, lh: '1.6' },
+      { name: 'bodyTextMedium', size: '15px', weight: 500, lh: '1.6' },
+      { name: 'button', size: '14px', weight: 600, lh: null },
+      { name: 'label', size: '13.5px', weight: 600, lh: '1.5' },
+      { name: 'caption', size: '12px', weight: 400, lh: '1.5' },
+      { name: 'smallText', size: '11.5px', weight: 600, lh: '1.5' },
+    ];
+
+    function renderTypeRows(styles, containerId) {
+      let html = '';
+      for (const s of styles) {
+        const spec = `${s.size} / w${s.weight}${s.lh ? ' / lh ' + s.lh : ''}`;
+        const lhStyle = s.lh ? `line-height:${s.lh};` : '';
+        html += `
+          <div class="type-row">
+            <div class="type-meta">
+              <span class="type-meta-name">${s.name}</span>
+              <span class="type-meta-spec">${spec}</span>
+            </div>
+            <div class="type-preview" style="font-size:${s.size};font-weight:${s.weight};${lhStyle}">
+              ${sampleText}
+            </div>
+          </div>
+        `;
+      }
+      document.getElementById(containerId).innerHTML = html;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderTypeRows(m3Styles, 'm3-type');
+      renderTypeRows(legacyStyles, 'legacy-type');
+    });
+  </script>
+</body>
+</html>

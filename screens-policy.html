@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobsNext — Policy Screens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="page-content">
+    <div class="page-header">
+      <h2>Policy Screens</h2>
+      <p>Legal and compliance content display</p>
+    </div>
+
+    <div class="grid grid-2">
+
+      <!-- a) Privacy Policy -->
+      <div class="screen-card" id="privacy-policy">
+        <div class="screen-mockup">
+          <div class="phone-frame">
+            <div class="pf-status">9:41</div>
+            <div class="pf-appbar">
+              <span class="material-symbols-rounded" style="font-size:14px;">arrow_back</span>
+              Privacy Policy
+            </div>
+            <div class="pf-body" style="padding:10px;overflow-y:auto;">
+              <div class="pf-text-lg pf-text-bold" style="margin-bottom:4px;">Privacy Policy</div>
+              <div class="pf-text-sm pf-text-muted" style="margin-bottom:8px;">Last updated: March 2026</div>
+              <div class="pf-divider" style="margin-bottom:8px;"></div>
+
+              <div class="pf-text-sm pf-text-bold" style="margin-bottom:3px;">Information We Collect</div>
+              <div class="pf-text-sm pf-text-muted" style="margin-bottom:8px;line-height:1.4;">We collect information you provide directly, including your name, email address, phone number, and employment history when you create an account.</div>
+
+              <div class="pf-text-sm pf-text-bold" style="margin-bottom:3px;">How We Use Your Data</div>
+              <div class="pf-text-sm pf-text-muted" style="margin-bottom:8px;line-height:1.4;">Your data is used to match you with relevant job opportunities and to improve our services.</div>
+
+              <div class="pf-text-sm pf-text-bold" style="margin-bottom:3px;">Data Security</div>
+              <div class="pf-text-sm pf-text-muted" style="line-height:1.4;">We implement industry-standard security measures to protect your personal information.</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">Privacy Policy</div>
+          <div class="screen-route">/auth/privacy-policy</div>
+          <div class="screen-desc">Displays the JobsNext privacy policy. Loaded as web content.</div>
+          <div class="screen-flows">
+            <span class="flow-tag from">from: Auth</span>
+            <span class="flow-tag from">from: Profile</span>
+          </div>
+          <div class="screen-actions">
+            <span data-approval="privacy-policy"></span>
+            <button class="btn btn-text" onclick="openCommentModal('privacy-policy')">
+              <span class="material-symbols-rounded" style="font-size:16px;">comment</span>
+              Comment <span data-comment-count="privacy-policy" class="comment-count" style="display:none;"></span>
+            </button>
+          </div>
+        </div>
+        <div data-comment-thread="privacy-policy" style="padding:0 16px 16px;"></div>
+      </div>
+
+      <!-- b) Terms & Conditions -->
+      <div class="screen-card" id="terms-conditions">
+        <div class="screen-mockup">
+          <div class="phone-frame">
+            <div class="pf-status">9:41</div>
+            <div class="pf-appbar">
+              <span class="material-symbols-rounded" style="font-size:14px;">arrow_back</span>
+              Terms &amp; Conditions
+            </div>
+            <div class="pf-body" style="padding:10px;overflow-y:auto;">
+              <div class="pf-text-lg pf-text-bold" style="margin-bottom:4px;">Terms &amp; Conditions</div>
+              <div class="pf-text-sm pf-text-muted" style="margin-bottom:8px;">Effective: March 2026</div>
+              <div class="pf-divider" style="margin-bottom:8px;"></div>
+
+              <div class="pf-text-sm pf-text-bold" style="margin-bottom:3px;">Acceptance of Terms</div>
+              <div class="pf-text-sm pf-text-muted" style="margin-bottom:8px;line-height:1.4;">By accessing or using JobsNext, you agree to be bound by these terms and conditions.</div>
+
+              <div class="pf-text-sm pf-text-bold" style="margin-bottom:3px;">User Accounts</div>
+              <div class="pf-text-sm pf-text-muted" style="margin-bottom:8px;line-height:1.4;">You are responsible for maintaining the confidentiality of your account credentials.</div>
+
+              <div class="pf-text-sm pf-text-bold" style="margin-bottom:3px;">Prohibited Conduct</div>
+              <div class="pf-text-sm pf-text-muted" style="line-height:1.4;">Users must not post fraudulent job listings or misrepresent qualifications.</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">Terms &amp; Conditions</div>
+          <div class="screen-route">/auth/terms-conditions</div>
+          <div class="screen-desc">Displays terms and conditions. Required acceptance during registration.</div>
+          <div class="screen-flows">
+            <span class="flow-tag from">from: Auth</span>
+            <span class="flow-tag from">from: Profile</span>
+          </div>
+          <div class="screen-actions">
+            <span data-approval="terms-conditions"></span>
+            <button class="btn btn-text" onclick="openCommentModal('terms-conditions')">
+              <span class="material-symbols-rounded" style="font-size:16px;">comment</span>
+              Comment <span data-comment-count="terms-conditions" class="comment-count" style="display:none;"></span>
+            </button>
+          </div>
+        </div>
+        <div data-comment-thread="terms-conditions" style="padding:0 16px 16px;"></div>
+      </div>
+
+      <!-- c) Policy HTML Viewer (informational only) -->
+      <div class="screen-card">
+        <div class="screen-mockup">
+          <div class="phone-frame">
+            <div class="pf-status">9:41</div>
+            <div class="pf-appbar">
+              <span class="material-symbols-rounded" style="font-size:14px;">arrow_back</span>
+              Policy
+            </div>
+            <div class="pf-body" style="padding:10px;overflow-y:auto;">
+              <!-- WebView-style content area -->
+              <div style="background:var(--surface-container-low);border:1px solid var(--outline-variant);border-radius:4px;padding:8px;height:100%;">
+                <div class="pf-text-lg pf-text-bold" style="margin-bottom:6px;">Policy Document</div>
+                <div class="pf-divider" style="margin-bottom:6px;"></div>
+                <div class="pf-text-sm pf-text-muted" style="line-height:1.4;margin-bottom:6px;">This is rendered HTML content loaded via WebView. The component receives a URL and displays the policy document inline.</div>
+                <div class="pf-text-sm" style="color:var(--primary);text-decoration:underline;margin-bottom:6px;">Section Link</div>
+                <div class="pf-placeholder" style="height:16px;margin-bottom:4px;"></div>
+                <div class="pf-placeholder" style="height:16px;width:80%;margin-bottom:4px;"></div>
+                <div class="pf-placeholder" style="height:16px;width:60%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">Policy HTML Viewer</div>
+          <div class="screen-route" style="background:var(--surface-container);color:var(--on-surface-variant);">shared component</div>
+          <div class="screen-desc">Generic HTML policy viewer using WebView. Used by both privacy and terms screens as a shared component.</div>
+          <div class="screen-flows">
+            <span class="flow-tag from">from: Privacy Policy</span>
+            <span class="flow-tag from">from: Terms &amp; Conditions</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="commentModal">
+    <div class="modal">
+      <div class="modal-header"><h3>Add Comment</h3><button class="modal-close" onclick="closeCommentModal()">&times;</button></div>
+      <div class="modal-body">
+        <input type="text" id="commentAuthor" placeholder="Your name" class="input-field">
+        <textarea id="commentText" placeholder="Write your comment..." class="input-field textarea" rows="4"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-text" onclick="closeCommentModal()">Cancel</button>
+        <button class="btn btn-filled" onclick="submitComment()">Post Comment</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/comments.js"></script>
+  <script src="js/approvals.js"></script>
+  <script src="js/layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobsNext — Chips</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="page-content">
+    <div class="page-header">
+      <h1>Chips</h1>
+      <p class="page-subtitle">Choice chips with selected/unselected states</p>
+    </div>
+
+    <!-- Unselected Chips -->
+    <div class="component-section">
+      <div class="component-label">Unselected Chips</div>
+      <div class="component-row">
+        <span class="chip">Full-time</span>
+        <span class="chip">Part-time</span>
+        <span class="chip">Contract</span>
+        <span class="chip">Casual</span>
+      </div>
+    </div>
+
+    <!-- Selected Chips -->
+    <div class="component-section">
+      <div class="component-label">Selected Chips</div>
+      <div class="component-row">
+        <span class="chip selected">Full-time</span>
+        <span class="chip">Part-time</span>
+        <span class="chip selected">Contract</span>
+        <span class="chip">Casual</span>
+      </div>
+    </div>
+
+    <!-- Interactive Filter Group -->
+    <div class="component-section">
+      <div class="component-label">Interactive Filter Group — Employment Type</div>
+      <p style="font-size:13px;color:var(--on-surface-variant);margin:0 0 12px 0;font-family:'Poppins',sans-serif;">Click chips to toggle selection</p>
+      <div class="component-row">
+        <span class="chip chip-interactive selected">Full-time</span>
+        <span class="chip chip-interactive">Part-time</span>
+        <span class="chip chip-interactive">Contract</span>
+        <span class="chip chip-interactive">Casual</span>
+        <span class="chip chip-interactive">Internship</span>
+      </div>
+    </div>
+
+    <!-- Chip Specs -->
+    <div class="component-section">
+      <div class="component-label">Chip Specs</div>
+      <pre class="specs-block"><code>Radius: 8px
+Padding: 6px vertical, 10px horizontal
+Border: 1px solid var(--outline-variant)
+Font: Poppins 500, 13px
+Color (unselected): var(--on-surface-variant)
+Color (selected): var(--on-secondary-container)
+Background (selected): var(--secondary-container)</code></pre>
+    </div>
+  </div>
+
+  <!-- Comment Modal -->
+  <div class="modal-overlay" id="commentModal">
+    <div class="modal">
+      <div class="modal-header"><h3>Add Comment</h3><button class="modal-close" onclick="closeCommentModal()">&times;</button></div>
+      <div class="modal-body">
+        <input type="text" id="commentAuthor" placeholder="Your name" class="input-field">
+        <textarea id="commentText" placeholder="Write your comment..." class="input-field textarea" rows="4"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-text" onclick="closeCommentModal()">Cancel</button>
+        <button class="btn btn-filled" onclick="submitComment()">Post Comment</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/comments.js"></script>
+  <script src="js/approvals.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    document.querySelectorAll('.chip-interactive').forEach(c => c.addEventListener('click', () => c.classList.toggle('selected')));
+  </script>
+</body>
+</html>

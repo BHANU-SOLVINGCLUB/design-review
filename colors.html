@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobsNext — Color Palettes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .theme-switcher {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .theme-switcher button {
+      padding: 10px 24px;
+      border: 2px solid var(--outline);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--on-surface);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .theme-switcher button.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .theme-switcher button:hover:not(.active) {
+      background: var(--surface-container);
+    }
+    .color-section-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 24px 0 12px;
+      color: var(--on-surface);
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--inverse-surface, #2E3036);
+      color: var(--on-inverse-surface, #F0F0F7);
+      padding: 10px 24px;
+      border-radius: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      z-index: 9999;
+      opacity: 0;
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="page-content">
+    <div class="page-header">
+      <h2>Color Palettes</h2>
+      <p>Material 3 color schemes for Jobseeker and Employer themes</p>
+    </div>
+
+    <div class="theme-switcher">
+      <button id="btn-jobseeker" class="active" onclick="switchTheme('jobseeker')">
+        <span class="material-symbols-rounded" style="vertical-align:middle;margin-right:4px;font-size:18px;">work</span>
+        Jobseeker
+      </button>
+      <button id="btn-employer" onclick="switchTheme('employer')">
+        <span class="material-symbols-rounded" style="vertical-align:middle;margin-right:4px;font-size:18px;">business</span>
+        Employer
+      </button>
+    </div>
+
+    <div id="color-palette"></div>
+  </div>
+
+  <div class="toast" id="copyToast">Copied!</div>
+
+  <!-- Comment Modal -->
+  <div class="modal-overlay" id="commentModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add Comment</h3>
+        <button class="modal-close" onclick="closeCommentModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="commentAuthor" placeholder="Your name" class="input-field">
+        <textarea id="commentText" placeholder="Write your comment..." class="input-field textarea" rows="4"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-text" onclick="closeCommentModal()">Cancel</button>
+        <button class="btn btn-filled" onclick="submitComment()">Post Comment</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/comments.js"></script>
+  <script src="js/approvals.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    const themes = {
+      jobseeker: {
+        seed: '#052E5A',
+        groups: [
+          {
+            title: 'Primary',
+            colors: [
+              { name: 'Primary', hex: '#052E5A' },
+              { name: 'On Primary', hex: '#FFFFFF' },
+              { name: 'Primary Container', hex: '#D3E4FF' },
+              { name: 'On Primary Container', hex: '#001B3D' },
+            ]
+          },
+          {
+            title: 'Secondary',
+            colors: [
+              { name: 'Secondary', hex: '#545F70' },
+              { name: 'On Secondary', hex: '#FFFFFF' },
+              { name: 'Secondary Container', hex: '#D8E3F8' },
+            ]
+          },
+          {
+            title: 'Tertiary',
+            colors: [
+              { name: 'Tertiary', hex: '#6D5676' },
+              { name: 'On Tertiary', hex: '#FFFFFF' },
+              { name: 'Tertiary Container', hex: '#F6D9FF' },
+            ]
+          },
+          {
+            title: 'Error',
+            colors: [
+              { name: 'Error', hex: '#BA1A1A' },
+              { name: 'On Error', hex: '#FFFFFF' },
+              { name: 'Error Container', hex: '#FFDAD6' },
+            ]
+          },
+          {
+            title: 'Surface',
+            colors: [
+              { name: 'Surface', hex: '#F9F9FF' },
+              { name: 'On Surface', hex: '#191C20' },
+              { name: 'On Surface Variant', hex: '#43474E' },
+              { name: 'Surface Container Low', hex: '#F3F3FA' },
+              { name: 'Surface Container', hex: '#EDEDF4' },
+              { name: 'Surface Container High', hex: '#E7E8EE' },
+              { name: 'Surface Container Highest', hex: '#E1E2E9' },
+            ]
+          },
+          {
+            title: 'Outline & Inverse',
+            colors: [
+              { name: 'Outline', hex: '#73777F' },
+              { name: 'Outline Variant', hex: '#C3C6CF' },
+              { name: 'Inverse Surface', hex: '#2E3036' },
+              { name: 'On Inverse Surface', hex: '#F0F0F7' },
+              { name: 'Inverse Primary', hex: '#A4C9FE' },
+            ]
+          },
+        ]
+      },
+      employer: {
+        seed: '#F77A2A',
+        groups: [
+          {
+            title: 'Primary',
+            colors: [
+              { name: 'Primary', hex: '#F77A2A' },
+              { name: 'On Primary', hex: '#FFFFFF' },
+              { name: 'Primary Container', hex: '#FFDBC9' },
+              { name: 'On Primary Container', hex: '#321200' },
+            ]
+          },
+          {
+            title: 'Secondary',
+            colors: [
+              { name: 'Secondary', hex: '#765848' },
+              { name: 'On Secondary', hex: '#FFFFFF' },
+              { name: 'Secondary Container', hex: '#FFDBC9' },
+            ]
+          },
+          {
+            title: 'Tertiary',
+            colors: [
+              { name: 'Tertiary', hex: '#636032' },
+              { name: 'On Tertiary', hex: '#FFFFFF' },
+              { name: 'Tertiary Container', hex: '#EAE5AA' },
+            ]
+          },
+          {
+            title: 'Error',
+            colors: [
+              { name: 'Error', hex: '#BA1A1A' },
+            ]
+          },
+          {
+            title: 'Surface',
+            colors: [
+              { name: 'Surface', hex: '#FFF8F5' },
+              { name: 'On Surface', hex: '#211A15' },
+              { name: 'On Surface Variant', hex: '#52443B' },
+              { name: 'Surface Container Low', hex: '#FEF1EA' },
+              { name: 'Surface Container', hex: '#F8ECE4' },
+              { name: 'Surface Container High', hex: '#F2E6DF' },
+              { name: 'Surface Container Highest', hex: '#EDE0D9' },
+            ]
+          },
+          {
+            title: 'Outline & Inverse',
+            colors: [
+              { name: 'Outline', hex: '#85746A' },
+              { name: 'Outline Variant', hex: '#D7C3B7' },
+              { name: 'Inverse Surface', hex: '#372F29' },
+              { name: 'On Inverse Surface', hex: '#FDEEE5' },
+              { name: 'Inverse Primary', hex: '#FFB68B' },
+            ]
+          },
+        ]
+      }
+    };
+
+    let currentTheme = 'jobseeker';
+
+    function switchTheme(theme) {
+      currentTheme = theme;
+      document.getElementById('btn-jobseeker').classList.toggle('active', theme === 'jobseeker');
+      document.getElementById('btn-employer').classList.toggle('active', theme === 'employer');
+      renderPalette();
+    }
+
+    function isLightColor(hex) {
+      const c = hex.replace('#', '');
+      const r = parseInt(c.substr(0, 2), 16);
+      const g = parseInt(c.substr(2, 2), 16);
+      const b = parseInt(c.substr(4, 2), 16);
+      return (r * 299 + g * 587 + b * 114) / 1000 > 150;
+    }
+
+    function copyToClipboard(hex) {
+      navigator.clipboard.writeText(hex).then(() => {
+        const toast = document.getElementById('copyToast');
+        toast.textContent = 'Copied ' + hex;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 1500);
+      });
+    }
+
+    function renderPalette() {
+      const data = themes[currentTheme];
+      let html = `<p style="font-size:13px;color:var(--on-surface-variant);margin-bottom:24px;">Seed color: <strong>${data.seed}</strong></p>`;
+
+      for (const group of data.groups) {
+        html += `<h4 class="color-section-title">${group.title}</h4>`;
+        html += '<div class="swatch-grid">';
+        for (const c of group.colors) {
+          const textColor = isLightColor(c.hex) ? '#191C20' : '#FFFFFF';
+          html += `
+            <div class="swatch" onclick="copyToClipboard('${c.hex}')" style="cursor:pointer;" title="Click to copy ${c.hex}">
+              <div class="swatch-color" style="background:${c.hex};color:${textColor};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;">${c.hex}</div>
+              <div class="swatch-info">
+                <span class="swatch-name">${c.name}</span>
+                <span class="swatch-hex">${c.hex}</span>
+              </div>
+            </div>
+          `;
+        }
+        html += '</div>';
+      }
+
+      document.getElementById('color-palette').innerHTML = html;
+    }
+
+    document.addEventListener('DOMContentLoaded', renderPalette);
+  </script>
+</body>
+</html>

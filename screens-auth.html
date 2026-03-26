@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobsNext — Authentication Screens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="page-content">
+    <div class="page-header">
+      <h2>Authentication Screens</h2>
+      <p>Login, register, and password recovery flows</p>
+    </div>
+
+    <div class="grid grid-2">
+
+      <!-- ─── Jobseeker Auth ─── -->
+      <div class="screen-card">
+        <div class="screen-mockup">
+          <div class="phone-frame">
+            <div class="pf-status">9:41</div>
+            <div class="pf-body">
+              <div class="pf-placeholder" style="height:60px;border-radius:8px;">Illustration</div>
+              <div class="pf-segmented">
+                <div class="pf-segmented-item active">Login</div>
+                <div class="pf-segmented-item">Register</div>
+              </div>
+              <div class="pf-input">Email address</div>
+              <div class="pf-input">Password</div>
+              <div class="pf-btn">Sign In</div>
+              <div class="pf-text-sm pf-text-primary" style="text-align:center;">Forgot password?</div>
+              <div class="pf-flex" style="align-items:center;gap:6px;">
+                <div class="pf-divider" style="flex:1;"></div>
+                <span class="pf-text-sm pf-text-muted">OR</span>
+                <div class="pf-divider" style="flex:1;"></div>
+              </div>
+              <div class="pf-text-sm pf-text-primary" style="text-align:center;">Employer? Sign in here</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">Jobseeker Auth</div>
+          <div class="screen-route">/auth/jobseeker</div>
+          <div class="screen-desc">Login and registration screen for jobseekers. Segmented toggle switches between login and register forms.</div>
+          <div class="screen-flows">
+            <span class="flow-tag from">from: Splash</span>
+            <span class="flow-tag to">to: Jobs Home</span>
+            <span class="flow-tag to">to: Forgot Password</span>
+            <span class="flow-tag to">to: Employer Auth</span>
+          </div>
+          <div class="screen-actions">
+            <span data-approval="jobseeker-auth"></span>
+            <button class="comment-btn" onclick="openCommentModal('jobseeker-auth')"><span class="material-symbols-rounded">comment</span>Comment <span class="comment-count" data-comment-count="jobseeker-auth"></span></button>
+          </div>
+          <div data-comment-thread="jobseeker-auth"></div>
+        </div>
+      </div>
+
+      <!-- ─── Employer Auth ─── -->
+      <div class="screen-card">
+        <div class="screen-mockup">
+          <div class="phone-frame employer-theme">
+            <div class="pf-status">9:41</div>
+            <div class="pf-body">
+              <div class="pf-placeholder" style="height:60px;border-radius:8px;">Illustration</div>
+              <div class="pf-segmented">
+                <div class="pf-segmented-item active">Login</div>
+                <div class="pf-segmented-item">Register</div>
+              </div>
+              <div class="pf-input">Email address</div>
+              <div class="pf-input">Password</div>
+              <div class="pf-btn">Sign In</div>
+              <div class="pf-text-sm pf-text-primary" style="text-align:center;">Forgot password?</div>
+              <div class="pf-flex" style="align-items:center;gap:6px;">
+                <div class="pf-divider" style="flex:1;"></div>
+                <span class="pf-text-sm pf-text-muted">OR</span>
+                <div class="pf-divider" style="flex:1;"></div>
+              </div>
+              <div class="pf-text-sm pf-text-primary" style="text-align:center;">Jobseeker? Sign in here</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">Employer Auth</div>
+          <div class="screen-route">/auth/employer</div>
+          <div class="screen-desc">Login and registration screen for employers. Orange-themed variant with the same segmented toggle pattern.</div>
+          <div class="screen-flows">
+            <span class="flow-tag from">from: Splash</span>
+            <span class="flow-tag from">from: Jobseeker Auth</span>
+            <span class="flow-tag to">to: Employer Dashboard</span>
+            <span class="flow-tag to">to: Forgot Password</span>
+          </div>
+          <div class="screen-actions">
+            <span data-approval="employer-auth"></span>
+            <button class="comment-btn" onclick="openCommentModal('employer-auth')"><span class="material-symbols-rounded">comment</span>Comment <span class="comment-count" data-comment-count="employer-auth"></span></button>
+          </div>
+          <div data-comment-thread="employer-auth"></div>
+        </div>
+      </div>
+
+      <!-- ─── Forgot Password ─── -->
+      <div class="screen-card">
+        <div class="screen-mockup">
+          <div class="phone-frame">
+            <div class="pf-status">9:41</div>
+            <div class="pf-body" style="justify-content:center;">
+              <div class="pf-placeholder" style="height:60px;border-radius:8px;">Illustration</div>
+              <div class="pf-text-bold pf-text-lg" style="text-align:center;">Forgot Password?</div>
+              <div class="pf-text-sm pf-text-muted" style="text-align:center;">Enter your email and we'll send you an OTP to reset your password.</div>
+              <div class="pf-input">Email address</div>
+              <div class="pf-btn">Send OTP</div>
+              <div class="pf-text-sm pf-text-primary" style="text-align:center;">Back to login</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">Forgot Password</div>
+          <div class="screen-route">/auth/forgot-password</div>
+          <div class="screen-desc">User enters their email to receive a one-time password for resetting their credentials.</div>
+          <div class="screen-flows">
+            <span class="flow-tag from">from: Jobseeker Auth</span>
+            <span class="flow-tag from">from: Employer Auth</span>
+            <span class="flow-tag to">to: OTP Verification</span>
+          </div>
+          <div class="screen-actions">
+            <span data-approval="forgot-password"></span>
+            <button class="comment-btn" onclick="openCommentModal('forgot-password')"><span class="material-symbols-rounded">comment</span>Comment <span class="comment-count" data-comment-count="forgot-password"></span></button>
+          </div>
+          <div data-comment-thread="forgot-password"></div>
+        </div>
+      </div>
+
+      <!-- ─── OTP Verification ─── -->
+      <div class="screen-card">
+        <div class="screen-mockup">
+          <div class="phone-frame">
+            <div class="pf-status">9:41</div>
+            <div class="pf-body" style="justify-content:center;">
+              <div class="pf-text-bold pf-text-lg" style="text-align:center;">Verify OTP</div>
+              <div class="pf-text-sm pf-text-muted" style="text-align:center;">Enter the 6-digit code sent to your email.</div>
+              <div class="pf-flex" style="justify-content:center;gap:4px;">
+                <div class="pf-input" style="width:24px;height:28px;text-align:center;padding:2px;"></div>
+                <div class="pf-input" style="width:24px;height:28px;text-align:center;padding:2px;"></div>
+                <div class="pf-input" style="width:24px;height:28px;text-align:center;padding:2px;"></div>
+                <div class="pf-input" style="width:24px;height:28px;text-align:center;padding:2px;"></div>
+                <div class="pf-input" style="width:24px;height:28px;text-align:center;padding:2px;"></div>
+                <div class="pf-input" style="width:24px;height:28px;text-align:center;padding:2px;"></div>
+              </div>
+              <div class="pf-btn">Verify</div>
+              <div class="pf-text-sm pf-text-primary" style="text-align:center;">Resend OTP</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">OTP Verification</div>
+          <div class="screen-route">/auth/forgot-password/verify-otp</div>
+          <div class="screen-desc">6-digit OTP input screen. User enters the code sent to their email to verify identity.</div>
+          <div class="screen-flows">
+            <span class="flow-tag from">from: Forgot Password</span>
+            <span class="flow-tag to">to: Reset Password</span>
+          </div>
+          <div class="screen-actions">
+            <span data-approval="otp-verification"></span>
+            <button class="comment-btn" onclick="openCommentModal('otp-verification')"><span class="material-symbols-rounded">comment</span>Comment <span class="comment-count" data-comment-count="otp-verification"></span></button>
+          </div>
+          <div data-comment-thread="otp-verification"></div>
+        </div>
+      </div>
+
+      <!-- ─── Reset Password ─── -->
+      <div class="screen-card">
+        <div class="screen-mockup">
+          <div class="phone-frame">
+            <div class="pf-status">9:41</div>
+            <div class="pf-body" style="justify-content:center;">
+              <div class="pf-text-bold pf-text-lg" style="text-align:center;">Reset Password</div>
+              <div class="pf-text-sm pf-text-muted" style="text-align:center;">Enter your new password below.</div>
+              <div class="pf-input">New password</div>
+              <div class="pf-input">Confirm password</div>
+              <div class="pf-btn">Reset Password</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-info">
+          <div class="screen-name">Reset Password</div>
+          <div class="screen-route">/auth/forgot-password/reset</div>
+          <div class="screen-desc">Final step in password recovery. User creates a new password with confirmation.</div>
+          <div class="screen-flows">
+            <span class="flow-tag from">from: OTP Verification</span>
+            <span class="flow-tag to">to: Jobseeker Auth</span>
+          </div>
+          <div class="screen-actions">
+            <span data-approval="reset-password"></span>
+            <button class="comment-btn" onclick="openCommentModal('reset-password')"><span class="material-symbols-rounded">comment</span>Comment <span class="comment-count" data-comment-count="reset-password"></span></button>
+          </div>
+          <div data-comment-thread="reset-password"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="commentModal">
+    <div class="modal">
+      <div class="modal-header"><h3>Add Comment</h3><button class="modal-close" onclick="closeCommentModal()">&times;</button></div>
+      <div class="modal-body">
+        <input type="text" id="commentAuthor" placeholder="Your name" class="input-field">
+        <textarea id="commentText" placeholder="Write your comment..." class="input-field textarea" rows="4"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-text" onclick="closeCommentModal()">Cancel</button>
+        <button class="btn btn-filled" onclick="submitComment()">Post Comment</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/comments.js"></script>
+  <script src="js/approvals.js"></script>
+  <script src="js/layout.js"></script>
+</body>
+</html>

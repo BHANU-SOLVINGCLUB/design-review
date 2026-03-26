@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobsNext — Design Review Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="page-content">
+    <div class="page-header">
+      <h2>Design Review Dashboard</h2>
+      <p>JobsNext Mobile App — Material 3 Design System & Screen Review</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="dashboard-stats" id="dashboardStats"></div>
+
+    <!-- Quick Links -->
+    <div class="section">
+      <h4 class="section-title"><span class="material-symbols-rounded">rocket_launch</span> Quick Links</h4>
+      <div class="grid grid-3">
+        <a href="colors.html" class="card" style="text-decoration:none;">
+          <h5><span class="material-symbols-rounded" style="color:var(--primary);vertical-align:middle;margin-right:4px;">palette</span> Design System</h5>
+          <p class="text-caption mt-8">Colors, typography, spacing, and elevation tokens derived from the Flutter theme</p>
+        </a>
+        <a href="buttons.html" class="card" style="text-decoration:none;">
+          <h5><span class="material-symbols-rounded" style="color:var(--primary);vertical-align:middle;margin-right:4px;">widgets</span> Components</h5>
+          <p class="text-caption mt-8">Interactive M3 component examples — buttons, inputs, cards, chips, navigation</p>
+        </a>
+        <a href="screens-auth.html" class="card" style="text-decoration:none;">
+          <h5><span class="material-symbols-rounded" style="color:var(--primary);vertical-align:middle;margin-right:4px;">phone_android</span> All Screens (29)</h5>
+          <p class="text-caption mt-8">Every screen with mockups, route paths, flow connections, and approval status</p>
+        </a>
+      </div>
+    </div>
+
+    <!-- All Screens Overview -->
+    <div class="section">
+      <h4 class="section-title"><span class="material-symbols-rounded">checklist</span> All Screens — Approval Status</h4>
+      <div id="allScreensList"></div>
+    </div>
+  </div>
+
+  <!-- Comment Modal -->
+  <div class="modal-overlay" id="commentModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add Comment</h3>
+        <button class="modal-close" onclick="closeCommentModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="commentAuthor" placeholder="Your name" class="input-field">
+        <textarea id="commentText" placeholder="Write your comment..." class="input-field textarea" rows="4"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-text" onclick="closeCommentModal()">Cancel</button>
+        <button class="btn btn-filled" onclick="submitComment()">Post Comment</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/comments.js"></script>
+  <script src="js/approvals.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    const SCREEN_LABELS = {
+      'jobseeker-auth': { name: 'Jobseeker Auth', page: 'screens-auth.html' },
+      'employer-auth': { name: 'Employer Auth', page: 'screens-auth.html' },
+      'forgot-password': { name: 'Forgot Password', page: 'screens-auth.html' },
+      'otp-verification': { name: 'OTP Verification', page: 'screens-auth.html' },
+      'reset-password': { name: 'Reset Password', page: 'screens-auth.html' },
+      'jobs-home': { name: 'Jobs Home', page: 'screens-jobseeker.html' },
+      'browse-jobs': { name: 'Browse Jobs', page: 'screens-jobseeker.html' },
+      'job-detail': { name: 'Job Detail', page: 'screens-jobseeker.html' },
+      'apply-job': { name: 'Apply Job', page: 'screens-jobseeker.html' },
+      'applied-jobs': { name: 'Applied Jobs', page: 'screens-jobseeker.html' },
+      'saved-jobs': { name: 'Saved Jobs', page: 'screens-jobseeker.html' },
+      'application-status': { name: 'Application Status', page: 'screens-jobseeker.html' },
+      'write-assessment': { name: 'Write Assessment', page: 'screens-jobseeker.html' },
+      'jobseeker-profile-tab': { name: 'Jobseeker Profile Tab', page: 'screens-jobseeker.html' },
+      'employer-dashboard': { name: 'Employer Dashboard', page: 'screens-employer.html' },
+      'post-job': { name: 'Post Job', page: 'screens-employer.html' },
+      'job-postings': { name: 'Job Postings', page: 'screens-employer.html' },
+      'view-candidates': { name: 'View Candidates', page: 'screens-employer.html' },
+      'candidate-detail': { name: 'Candidate Detail', page: 'screens-employer.html' },
+      'assessments': { name: 'Assessments', page: 'screens-employer.html' },
+      'create-assessment': { name: 'Create Assessment', page: 'screens-employer.html' },
+      'assessment-candidates': { name: 'Assessment Candidates', page: 'screens-employer.html' },
+      'assessment-review': { name: 'Assessment Review', page: 'screens-employer.html' },
+      'employer-profile': { name: 'Employer Profile', page: 'screens-employer.html' },
+      'contact-support': { name: 'Contact Support', page: 'screens-employer.html' },
+      'complete-profile': { name: 'Complete Profile', page: 'screens-profile.html' },
+      'complete-profile-steps': { name: 'Profile Steps', page: 'screens-profile.html' },
+      'privacy-policy': { name: 'Privacy Policy', page: 'screens-policy.html' },
+      'terms-conditions': { name: 'Terms & Conditions', page: 'screens-policy.html' },
+    };
+
+    function renderDashboardStats() {
+      const s = AppApprovals.getSummary();
+      document.getElementById('dashboardStats').innerHTML = `
+        <div class="stat-card"><div class="stat-value">${s.total}</div><div class="stat-label">Total Screens</div></div>
+        <div class="stat-card approved"><div class="stat-value">${s.approved}</div><div class="stat-label">Approved</div></div>
+        <div class="stat-card changes"><div class="stat-value">${s.needsChanges}</div><div class="stat-label">Needs Changes</div></div>
+        <div class="stat-card pending"><div class="stat-value">${s.pending}</div><div class="stat-label">Pending Review</div></div>
+      `;
+    }
+
+    function renderAllScreens() {
+      const container = document.getElementById('allScreensList');
+      let html = '<div style="display:flex;flex-direction:column;gap:8px;">';
+      for (const sid of AppApprovals.ALL_SCREENS) {
+        const info = SCREEN_LABELS[sid] || { name: sid, page: '#' };
+        const { status } = AppApprovals.getStatus(sid);
+        const commentCount = AppComments.getCount(sid);
+        html += `
+          <div class="card" style="display:flex;align-items:center;gap:12px;padding:12px 16px;">
+            <a href="${info.page}" style="flex:1;text-decoration:none;font-weight:600;font-size:14px;color:var(--on-surface);">${info.name}</a>
+            ${commentCount > 0 ? `<span class="comment-count">${commentCount}</span>` : ''}
+            <span data-approval="${sid}"></span>
+          </div>
+        `;
+      }
+      html += '</div>';
+      container.innerHTML = html;
+      initApprovals();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderDashboardStats();
+      renderAllScreens();
+    });
+  </script>
+</body>
+</html>

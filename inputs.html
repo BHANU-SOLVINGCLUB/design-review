@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobsNext — Input Fields</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="page-content">
+    <div class="page-header">
+      <h1>Input Fields</h1>
+      <p class="page-subtitle">Filled-style M3 inputs with 12px radius</p>
+    </div>
+
+    <!-- Default Input -->
+    <div class="component-section">
+      <div class="component-label">Default Input</div>
+      <div class="component-row" style="flex-direction:column;align-items:stretch;">
+        <input type="text" class="input-field" placeholder="Enter job title...">
+      </div>
+    </div>
+
+    <!-- Focused Input -->
+    <div class="component-section">
+      <div class="component-label">Focused Input</div>
+      <div class="component-row" style="flex-direction:column;align-items:stretch;">
+        <input type="text" class="input-field" style="border-color:var(--primary);outline:none;" value="Flutter Developer" placeholder="Enter job title...">
+      </div>
+    </div>
+
+    <!-- Error State Input -->
+    <div class="component-section">
+      <div class="component-label">Error State</div>
+      <div class="component-row" style="flex-direction:column;align-items:stretch;">
+        <input type="text" class="input-field" style="border-color:var(--error);" value="" placeholder="Email address">
+        <span style="color:var(--error);font-size:12px;margin-top:4px;font-family:'Poppins',sans-serif;">Please enter a valid email address</span>
+      </div>
+    </div>
+
+    <!-- Input with Label -->
+    <div class="component-section">
+      <div class="component-label">Input with Label</div>
+      <div class="component-row" style="flex-direction:column;align-items:stretch;">
+        <div class="input-group">
+          <label class="input-label">Company Name</label>
+          <input type="text" class="input-field" placeholder="e.g. TechCorp Australia">
+        </div>
+        <div class="input-group" style="margin-top:12px;">
+          <label class="input-label">Location</label>
+          <input type="text" class="input-field" placeholder="e.g. Sydney, NSW">
+        </div>
+      </div>
+    </div>
+
+    <!-- Textarea -->
+    <div class="component-section">
+      <div class="component-label">Textarea</div>
+      <div class="component-row" style="flex-direction:column;align-items:stretch;">
+        <div class="input-group">
+          <label class="input-label">Job Description</label>
+          <textarea class="input-field textarea" rows="4" placeholder="Describe the role, responsibilities, and requirements..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="component-section">
+      <div class="component-label">Search Bar</div>
+      <div class="component-row" style="flex-direction:column;align-items:stretch;">
+        <div style="position:relative;">
+          <span class="material-symbols-rounded" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--on-surface-variant);font-size:20px;">search</span>
+          <input type="text" class="input-field" style="border-radius:14px;background:var(--surface-container-highest);padding-left:40px;" placeholder="Search jobs, companies...">
+        </div>
+      </div>
+      <pre class="specs-block"><code>Radius: 14px
+Background: var(--surface-container-highest)
+Padding-left: 40px (with icon)
+Icon: 20px, on-surface-variant</code></pre>
+    </div>
+  </div>
+
+  <!-- Comment Modal -->
+  <div class="modal-overlay" id="commentModal">
+    <div class="modal">
+      <div class="modal-header"><h3>Add Comment</h3><button class="modal-close" onclick="closeCommentModal()">&times;</button></div>
+      <div class="modal-body">
+        <input type="text" id="commentAuthor" placeholder="Your name" class="input-field">
+        <textarea id="commentText" placeholder="Write your comment..." class="input-field textarea" rows="4"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-text" onclick="closeCommentModal()">Cancel</button>
+        <button class="btn btn-filled" onclick="submitComment()">Post Comment</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/comments.js"></script>
+  <script src="js/approvals.js"></script>
+  <script src="js/layout.js"></script>
+</body>
+</html>

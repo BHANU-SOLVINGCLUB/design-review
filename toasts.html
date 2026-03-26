@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobsNext — Toasts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="page-content">
+    <div class="page-header">
+      <h1>Toasts</h1>
+      <p class="page-subtitle">JnToast overlay notifications with 4 variants</p>
+    </div>
+
+    <!-- Success Toast -->
+    <div class="component-section">
+      <div class="component-label">Success Toast</div>
+      <div class="component-row" style="flex-direction:column;align-items:stretch;">
+        <div class="toast-preview">
+          <div class="toast toast-success">
+            <span class="material-symbols-rounded" style="font-size:20px;">check_circle</span>
+            <span class="toast-message">Application submitted successfully!</span>
+            <button class="toast-close">&times;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error Toast -->
+    <div class="component-section">
+      <div class="component-label">Error Toast</div>
+      <div class="component-row" style="flex-direction:column;align-items:stretch;">
+        <div class="toast-preview">
+          <div class="toast toast-error">
+            <span class="material-symbols-rounded" style="font-size:20px;">error</span>
+            <span class="toast-message">Failed to submit application. Please try again.</span>
+            <button class="toast-close">&times;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Warning Toast -->
+    <div class="component-section">
+      <div class="component-label">Warning Toast</div>
+      <div class="component-row" style="flex-direction:column;align-items:stretch;">
+        <div class="toast-preview">
+          <div class="toast toast-warning">
+            <span class="material-symbols-rounded" style="font-size:20px;">warning</span>
+            <span class="toast-message">Your session will expire in 5 minutes.</span>
+            <button class="toast-close">&times;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Info Toast -->
+    <div class="component-section">
+      <div class="component-label">Info Toast</div>
+      <div class="component-row" style="flex-direction:column;align-items:stretch;">
+        <div class="toast-preview">
+          <div class="toast toast-info">
+            <span class="material-symbols-rounded" style="font-size:20px;">info</span>
+            <span class="toast-message">New jobs matching your profile are available.</span>
+            <button class="toast-close">&times;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Specs -->
+    <div class="component-section">
+      <div class="component-label">Toast Specs</div>
+      <pre class="specs-block"><code>Radius: 12px
+Font: Poppins 500, 14px
+Icon size: 20px
+Padding: 12px 16px
+Animated entry/exit in actual app (slide + fade)
+
+Success: green background, check_circle icon
+Error: red background, error icon
+Warning: yellow/amber background, warning icon
+Info: blue background, info icon</code></pre>
+    </div>
+  </div>
+
+  <!-- Comment Modal -->
+  <div class="modal-overlay" id="commentModal">
+    <div class="modal">
+      <div class="modal-header"><h3>Add Comment</h3><button class="modal-close" onclick="closeCommentModal()">&times;</button></div>
+      <div class="modal-body">
+        <input type="text" id="commentAuthor" placeholder="Your name" class="input-field">
+        <textarea id="commentText" placeholder="Write your comment..." class="input-field textarea" rows="4"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-text" onclick="closeCommentModal()">Cancel</button>
+        <button class="btn btn-filled" onclick="submitComment()">Post Comment</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/comments.js"></script>
+  <script src="js/approvals.js"></script>
+  <script src="js/layout.js"></script>
+</body>
+</html>
